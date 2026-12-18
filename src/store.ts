@@ -1,5 +1,5 @@
 import { drizzle } from "drizzle-orm/expo-sqlite/driver";
-import { eq, sql } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import migrations from "./migrations.json";
 import { people, notes, tags, labels, facts, links } from "./schema";
@@ -86,8 +86,8 @@ export class Store {
       notes: db
         .select()
         .from(notes)
-        .all()
-        .sort((a, b) => b.at - a.at || b.id - a.id),
+        .orderBy(desc(notes.at), desc(notes.id))
+        .all(),
       facts: db.select().from(facts).all(),
       tags: db.select().from(tags).all(),
       labels: db.select().from(labels).all(),

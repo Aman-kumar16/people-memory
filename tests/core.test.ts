@@ -4,8 +4,14 @@ import { DatabaseSync } from "node:sqlite";
 import { Store, blank } from "../src/store";
 import { duplicate, search, history } from "../src/search";
 import { pinRecord, attempt, open, seal } from "../src/security";
-function setup() {
+import migrations from "../src/migrations.json";
+function setup(v1 = false) {
   const sqlite = new DatabaseSync(":memory:");
+  if (v1)
+    sqlite.exec(
+      migrations[0] +
+        "; PRAGMA user_version=1; INSERT INTO people(name,created) VALUES ('Ada',1); INSERT INTO notes(person,body,at) VALUES (1,'Earlier',2);",
+    );
   const client = {
     prepareSync(query: string) {
       const s = sqlite.prepare(query);
@@ -110,4 +116,13 @@ test("PIN length, failure cooldown and reset", () => {
   for (let i = 0; i < 5; i++) r = attempt(r, "123456", 1).next;
   assert.throws(() => attempt(r, "012345", 10));
   assert.equal(attempt(r, "012345", 31000).next.tries, 0);
+});
+
+test("v1 records survive the generated history index migration", () => {
+  const { store, sqlite } = setup(true);
+  assert.equal(store.read().notes[0].body, "Earlier");
+  assert.equal(store.read().people[0].name, "Ada");
+  assert.ok(
+    sqlite.prepare("SELECT name FROM sqlite_master WHERE name='recent'").get(),
+  );
 });

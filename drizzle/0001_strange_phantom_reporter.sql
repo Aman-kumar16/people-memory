@@ -1,0 +1,1 @@
+CREATE INDEX `recent` ON `notes` (`at`,`id`);

@@ -61,6 +61,7 @@ export const notes = sqliteTable(
   },
   (t) => [
     index("history").on(t.person, t.at),
+    index("recent").on(t.at, t.id),
     check("body_required", sql`length(trim(${t.body}))>0`),
   ],
 );
