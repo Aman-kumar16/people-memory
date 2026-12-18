@@ -1,0 +1,13 @@
+# People Memory
+
+A private, offline relationship notebook for iPhone and Android. Find people, record a conversation, and keep reusable facts separate from history. No app login or server.
+
+Use Node 26 and npm 11. Run `npm ci` on a fresh checkout, then `npm start` for Expo Go. Open the QR code with the iPhone camera or the Android Expo Go scanner. Use synthetic data in Expo Go and back up before changing clients. See [WSL and distribution](docs/distribution.md).
+
+- [Product and visual decisions](docs/product.md)
+- [Data model and security boundaries](docs/architecture.md)
+- [Implementation status and physical acceptance](docs/testing.md)
+
+Run `npm run check` for strict application type checking, lint and tests. Generate migrations with `npm run generate`. Run `npx expo export --platform ios --platform android --max-workers 2` to validate production bundles. Output stays in ignored dist/.
+
+**The optional PIN does not encrypt SQLite.** In Settings, prepare an encrypted backup, save its unique 64-character recovery key in a password manager, then share the file to Files. Keep the key separate. Restore with the matching key and file. Restoring replaces the entire notebook and keeps the device PIN.
