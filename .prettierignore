@@ -1,0 +1,4 @@
+dist
+drizzle
+src/migrations.json
+package-lock.json
