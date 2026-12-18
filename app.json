@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "People Memory",
+    "slug": "people-memory",
+    "scheme": "peoplememory",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "local.peoplememory.app",
+      "infoPlist": {
+        "NSContactsUsageDescription": "Select a contact to save in People.",
+        "NSPhotoLibraryUsageDescription": "Choose a profile picture."
+      }
+    },
+    "android": {
+      "package": "local.peoplememory.app",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.WRITE_CONTACTS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-sharing",
+      "@react-native-community/datetimepicker",
+      "expo-status-bar"
+    ]
+  }
+}
