@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+*.tsbuildinfo
+*:Zone.Identifier
+.env*
+*.db*
+*.memory
+*.pem
+*.p8
+*.jks
+credentials.json
+/android/
+/ios/
