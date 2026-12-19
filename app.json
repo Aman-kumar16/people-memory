@@ -35,6 +35,19 @@
       "expo-sharing",
       "@react-native-community/datetimepicker",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c8086c00-c55b-44c7-8993-76f120e111de"
+      }
+    },
+    "owner": "aman_kumar_16",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c8086c00-c55b-44c7-8993-76f120e111de"
+    },
+    "version": "1.0.0"
   }
 }
