@@ -2,12 +2,15 @@
 
 [Beta 1 release notes and data transfer guide](docs/beta-1.md) · [Mobile checks](https://github.com/Aman-kumar16/people-memory/actions/workflows/check.yml)
 
+**Beta 1 is live on Expo Go** for iOS and Android. Physical-device acceptance is pending.
+
 A private, offline relationship notebook for iPhone and Android. Find people, record a conversation, and keep reusable facts separate from history. No app login or server.
 
 Use Node 26 and npm 11. Run `npm ci` on a fresh checkout, then `npm run iphone` for this WSL2 Wi-Fi setup or `npm start` for standard Expo Go environments. Open the QR code with the iPhone camera or the Android Expo Go scanner. Use synthetic data in Expo Go and back up before changing clients. See [WSL and distribution](docs/distribution.md).
 
 - [Product and visual decisions](docs/product.md)
 - [Data model and security boundaries](docs/architecture.md)
+- [Development and release workflow](docs/development-workflow.md)
 - [Implementation status and physical acceptance](docs/testing.md)
 
 Run `npm run check` for strict application type checking, lint and tests. Generate migrations with `npm run generate`. Run `npx expo export --platform ios --platform android --max-workers 2` to validate production bundles. Output stays in ignored dist/.

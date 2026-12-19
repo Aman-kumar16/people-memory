@@ -1,5 +1,7 @@
 # Implementation and acceptance
 
+[Beta 1](beta-1.md) was published on 19 December 2026 for testing in Expo Go on iOS and Android. See the [release audit](development-workflow.md#verified-release) for the verified QR and CI results.
+
 - [x] Reference review, Expo SDK configuration, strict TypeScript and Router.
 - [x] Normalized schema, migrations, CRUD, contacts picker and image processing.
 - [x] Search, sorting, history, shared vocabulary and detail screens.
@@ -7,9 +9,9 @@
 - [x] Local checks, CI workflow and platform bundle validation.
 - [x] Test on-disk reopen, cross-database recovery, empty restore guard and failed import rollback.
 - [ ] Physical acceptance on iPhone and Android. Run with synthetic data.
-- [x] Publish the SDK 58 test group and verify both hosted bundles and asset hashes.
+- [x] Publish `v1.0.0-beta.1` on `expo-go-test` and verify both hosted bundles and all 49 asset hashes.
 - [ ] Scan hosted QR on iPhone and Android with Metro stopped. Verify a fresh launch.
-- [x] Configure the private [people-memory repository](https://github.com/Aman-kumar16/people-memory) for GitHub Actions. Check both the release tag and main branch before distribution.
+- [x] Confirm that GitHub Actions passed for the tagged release commit (`d8fc54d`) and main (`4399093`).
 
 The Node test runner exercises the Drizzle Expo driver with a small node:sqlite statement adapter, including migration from populated v1, constraints, rollback, CRUD, search, PIN delays, wrong keys and tampering. The editor test renders with mocked native controls using react-test-renderer (deprecated). It checks whitespace validation and navigation. These tests do not execute device APIs, validate layouts or constitute a security audit.
 
