@@ -8,6 +8,7 @@
 - [x] SecureStore PIN, encrypted export, transactional restore and confirmed wipe.
 - [x] Local checks, CI workflow and platform bundle validation.
 - [x] Test on-disk reopen, cross-database recovery, empty restore guard and failed import rollback.
+- [ ] From native Windows, run npm start and verify both phones can load the local QR and receive a Metro reload on trusted Wi-Fi.
 - [ ] Physical acceptance on iPhone and Android. Run with synthetic data.
 - [x] Publish `v1.0.0-beta.1` on `expo-go-test` and verify both hosted bundles and all 49 asset hashes.
 - [ ] Scan hosted QR on iPhone and Android with Metro stopped. Verify a fresh launch.

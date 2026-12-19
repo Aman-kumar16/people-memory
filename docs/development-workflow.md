@@ -13,14 +13,16 @@ Audited 19 December 2026 against local Git, live GitHub refs and Actions, and Ex
 | [Latest EAS update](https://expo.dev/accounts/aman_kumar_16/projects/people-memory/updates/de1dddad-28a8-4fe0-9663-cbf9a8bb06d5) | Beta 1 was latest across all branches, on Expo branch `expo-go-test`. SDK 58, runtime 1.0.0, iOS and Android. |
 | [Shareable Expo Go QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=de1dddad-28a8-4fe0-9663-cbf9a8bb06d5) | Served SVG over HTTP 200. Its destination matched the release group. Both manifests loaded. Both bundles and all 23 iOS and 26 Android assets matched their manifest hashes. |
 
-The display name is **People Memory**. GitHub, npm, the lockfile and Expo slug use `people-memory`. The Expo account is `@aman_kumar_16`. Both native identifiers are `local.peoplememory.app`. The checkout directory still uses `relationship-memory`, which is independent of the app identity. The npm and Settings version is `1.0.0-beta.1`. Expo intentionally retains app version `1.0.0` under the `appVersion` runtime policy.
+The display name is **People Memory**. GitHub, npm, the lockfile and Expo slug use `people-memory`. The Expo account is `@aman_kumar_16`. Both native identifiers are `local.peoplememory.app`. The npm and Settings version is `1.0.0-beta.1`. Expo intentionally retains app version `1.0.0` under the `appVersion` runtime policy.
 
 ## Day-to-day development
 
-1. Start from an up-to-date main checkout. Use Node 26 and npm 11. Run `npm ci` on a fresh checkout.
-2. Run `npm run iphone` for the [WSL2 Wi-Fi launcher](distribution.md) or `npm start` for standard Expo Go. Keep Metro running for local development.
+1. Open the Windows checkout in VS Code and use a Command Prompt terminal at the repository root. Check `node -v` and `npm -v` against Node 26 and npm 11. Run `npm ci` on a fresh checkout or when switching operating systems. Each OS needs its own `node_modules` for platform-specific binaries.
+2. Run `npm start` and keep Metro running. See [Expo Go networking](distribution.md). Linux developers can use the same npm commands.
 3. For schema changes, run `npm run generate`, inspect the generated SQL and commit the migration, journal and bundled JSON together. Test upgrades with existing records.
 4. Run `npm run check` locally. Before release, export iOS and Android and follow the [device checklist](testing.md). Commit and push the intended changes.
+
+If database tests fail at the first PRAGMA, check the Node version in the same terminal. Node 22.14.0 lacks the SQLite statement APIs used by the test adapter. Select Node 26 to match CI.
 
 ## Automation boundary
 

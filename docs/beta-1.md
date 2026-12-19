@@ -15,7 +15,7 @@ The MVP includes contacts, photos, conversation history, reusable tags and facts
 | Device backup | Treat as a possible fallback only. | OS policy and container identity vary. Android backup is disabled for standalone builds. |
 | Account-based sync | Excluded from this offline MVP. | Would require service infrastructure and a separate privacy decision. |
 
-Expo Go isolates [each project's files](https://docs.expo.dev/develop/user-interface/store-data/). If a notebook appears empty, keep Expo Go installed and preserve the original device and WSL profile. Reopen the original project and check its counts. If the original used an anonymous project identity, a newly linked local server can use a different identity too. An empty screen alone cannot prove deletion. There is no guaranteed recovery without the original storage or a working backup and key.
+Expo Go isolates [each project's files](https://docs.expo.dev/develop/user-interface/store-data/). If a notebook appears empty, keep Expo Go installed and preserve the original device and development environment (including any previous WSL profile). Reopen the original project and check its counts. If the original used an anonymous project identity, a newly linked local server can use a different identity too. An empty screen alone cannot prove deletion. There is no guaranteed recovery without the original storage or a working backup and key.
 
 ## Before moving real records
 

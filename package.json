@@ -46,7 +46,7 @@
     "generate": "drizzle-kit generate && node bundle.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "check": "tsc && eslint . && npm test",
-    "iphone": "node scripts/iphone.mjs"
+    "iphone": "npm start"
   },
   "private": true
 }

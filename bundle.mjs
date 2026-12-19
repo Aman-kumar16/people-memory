@@ -4,7 +4,7 @@ writeFileSync(
   "src/migrations.json",
   JSON.stringify(
     JSON.parse(read("meta/_journal.json")).entries.map(({ tag }) =>
-      read(tag + ".sql"),
+      read(tag + ".sql").replaceAll("\r\n", "\n"),
     ),
     null,
     2,
