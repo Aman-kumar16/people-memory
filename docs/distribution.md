@@ -10,8 +10,10 @@ Expo SDK 58 probes wildcard then specific addresses on the same port. Consomme c
 
 ## Hosted previews
 
-[EAS Update](https://docs.expo.dev/build/updates/) hosts a bundle and assets independently of Metro. It requires a publisher Expo account, linked project and network for download. [QR links](https://docs.expo.dev/more/qr-codes/) can target Expo Go for eligible matching SDK updates, but normal runtimeVersion updates cannot load in Expo Go. Do not promise anonymous iPhone sharing. Private dashboard access requires authorised users and a QR code does not grant project access. Treat bundle URLs as shareable and keep secrets and real records out of them.
+People Memory is linked to @aman_kumar_16/people-memory on EAS. The expo-go-test branch holds the SDK 58 test update for both platforms. EAS uses the appVersion policy with version 1.0.0. No production channel or native build was created.
 
-For dependable server-free previews use a compatible installed development or internal build. Once authorised, choose permanent app IDs, configure signing, install expo-updates via Expo CLI, link the project and run EAS update:configure. Build for the chosen channel and runtime before publishing matching JS updates. Native dependency changes need another compatible binary. Android testers can install an internal APK. Physical iOS distribution typically requires Apple Developer membership and provisioning or TestFlight. No remote project, credentials, update channel or publication was configured. Exported Hermes bundles alone are not installable apps.
+Use the [Expo dashboard](https://expo.dev/accounts/aman_kumar_16/projects/people-memory/updates) to select a group and share its [Expo Go QR](https://docs.expo.dev/more/qr-codes/). The group URL targets a specific snapshot. It needs internet for the initial download and runs independently of Metro. Anyone with the link may download the code and assets. Never include secrets or personal data. Treat hosted and local Expo Go storage as separate and back up before switching.
+
+Use a matching SDK 58 client. The hosted manifests, asset hashes and bundle contents were verified over HTTP for the first preview. Physical launch still needs testing. Expo Go previews do not exercise standalone update installation. Future native dependency changes may require new binaries. Removing an update group with `eas update:delete GROUP_ID` cannot recall downloaded copies.
 
 GitHub Actions runs on push and pull request. The workspace started with no Git remote. No repository was created online.

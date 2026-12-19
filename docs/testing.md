@@ -6,7 +6,9 @@
 - [x] SecureStore PIN, encrypted export, transactional restore and confirmed wipe.
 - [x] Local checks, CI workflow and platform bundle validation.
 - [ ] Physical acceptance on iPhone and Android. Run with synthetic data.
-- [ ] Remote CI and hosted preview exercise if accounts and distribution are authorised.
+- [x] Publish the SDK 58 test group and verify both hosted bundles and asset hashes.
+- [ ] Scan hosted QR on iPhone and Android with Metro stopped. Verify a fresh launch.
+- [ ] Remote CI after GitHub linking.
 
 The Node test runner exercises the Drizzle Expo driver with a small node:sqlite statement adapter, including migration from populated v1, constraints, rollback, CRUD, search, PIN delays, wrong keys and tampering. The editor test renders with mocked native controls using react-test-renderer (deprecated). It checks whitespace validation and navigation. These tests do not execute device APIs, validate layouts or constitute a security audit.
 
