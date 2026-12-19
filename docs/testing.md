@@ -9,7 +9,7 @@
 - [ ] Physical acceptance on iPhone and Android. Run with synthetic data.
 - [x] Publish the SDK 58 test group and verify both hosted bundles and asset hashes.
 - [ ] Scan hosted QR on iPhone and Android with Metro stopped. Verify a fresh launch.
-- [ ] Remote CI after GitHub linking.
+- [x] Configure the private [people-memory repository](https://github.com/Aman-kumar16/people-memory) for GitHub Actions. Check both the release tag and main branch before distribution.
 
 The Node test runner exercises the Drizzle Expo driver with a small node:sqlite statement adapter, including migration from populated v1, constraints, rollback, CRUD, search, PIN delays, wrong keys and tampering. The editor test renders with mocked native controls using react-test-renderer (deprecated). It checks whitespace validation and navigation. These tests do not execute device APIs, validate layouts or constitute a security audit.
 

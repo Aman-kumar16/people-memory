@@ -1,6 +1,6 @@
 # People Memory
 
-[Beta 1 release notes and data transfer guide](docs/beta-1.md)
+[Beta 1 release notes and data transfer guide](docs/beta-1.md) · [Mobile checks](https://github.com/Aman-kumar16/people-memory/actions/workflows/check.yml)
 
 A private, offline relationship notebook for iPhone and Android. Find people, record a conversation, and keep reusable facts separate from history. No app login or server.
 

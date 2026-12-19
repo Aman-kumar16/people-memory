@@ -1,5 +1,7 @@
 # People Memory 1.0.0-beta.1
 
+[Source tag](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0-beta.1) · [Expo Go QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=de1dddad-28a8-4fe0-9663-cbf9a8bb06d5)
+
 This is the first numbered testing release. Settings shows the package version. The Expo app version and runtime stay at 1.0.0 to maintain compatibility with the SDK 58 preview. Project identity, memory.db, schema version 2, the device PIN record and PM1 backup format remain unchanged. A QR for an older group always opens that snapshot.
 
 The MVP includes contacts, photos, conversation history, reusable tags and facts, search, favourites, app locking and encrypted backup. Beta 1 adds a record count comparison before restore, checks for invalid relationships, and prevents replacing a populated notebook with an empty file. User-confirmed deletion remains available separately.

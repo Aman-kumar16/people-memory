@@ -16,4 +16,4 @@ Use the [Expo dashboard](https://expo.dev/accounts/aman_kumar_16/projects/people
 
 Use a matching SDK 58 client. The hosted manifests, asset hashes and bundle contents were verified over HTTP for the first preview. Physical launch still needs testing. Expo Go previews do not exercise standalone update installation. Future native dependency changes may require new binaries. Removing an update group with `eas update:delete GROUP_ID` cannot recall downloaded copies.
 
-GitHub Actions runs on push and pull request. The workspace started with no Git remote. No repository was created online.
+The private [people-memory repository](https://github.com/Aman-kumar16/people-memory) uses main as its default branch. [Mobile checks](https://github.com/Aman-kumar16/people-memory/actions/workflows/check.yml) run on pushes, tags and pull requests.
