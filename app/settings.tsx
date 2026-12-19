@@ -1,3 +1,5 @@
+import { pinDigits } from "../src/security";
+import { version } from "../package.json";
 import { useState } from "react";
 import { Text, View, Alert } from "react-native";
 import { router } from "expo-router";
@@ -22,6 +24,7 @@ export default function Settings() {
     <Page>
       <View style={s.card}>
         <Text style={s.title}>On this device</Text>
+        <Text style={s.muted}>People Memory · {version}</Text>
         <Text style={s.meta}>
           {b.people.length} people · {b.notes.length} conversations
         </Text>
@@ -41,7 +44,7 @@ export default function Settings() {
               secureTextEntry
               keyboardType="number-pad"
               value={old}
-              maxLength={6}
+              maxLength={pinDigits}
               onChangeText={current}
             />
           </>
@@ -50,7 +53,7 @@ export default function Settings() {
           label="New six-digit PIN"
           secureTextEntry
           keyboardType="number-pad"
-          maxLength={6}
+          maxLength={pinDigits}
           value={pin}
           onChangeText={set}
         />
@@ -58,21 +61,23 @@ export default function Settings() {
           label="Confirm PIN"
           secureTextEntry
           keyboardType="number-pad"
-          maxLength={6}
+          maxLength={pinDigits}
           value={repeat}
           onChangeText={check}
         />
         <Button
           mode="main"
           disabled={
-            pin.length !== 6 || pin !== repeat || (enabled && old.length !== 6)
+            pin.length !== pinDigits ||
+            pin !== repeat ||
+            (enabled && old.length !== pinDigits)
           }
           title={enabled ? "Change PIN" : "Enable PIN"}
           onPress={() => update(pin)}
         />
         {enabled && (
           <Button
-            disabled={old.length !== 6}
+            disabled={old.length !== pinDigits}
             title="Disable PIN"
             onPress={() => update("")}
           />
