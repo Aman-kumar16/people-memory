@@ -44,7 +44,8 @@
     "start": "expo start --go",
     "generate": "drizzle-kit generate && node bundle.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
-    "check": "tsc && eslint . && npm test"
+    "check": "tsc && eslint . && npm test",
+    "iphone": "node scripts/iphone.mjs"
   },
   "private": true
 }

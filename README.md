@@ -2,7 +2,7 @@
 
 A private, offline relationship notebook for iPhone and Android. Find people, record a conversation, and keep reusable facts separate from history. No app login or server.
 
-Use Node 26 and npm 11. Run `npm ci` on a fresh checkout, then `npm start` for Expo Go. Open the QR code with the iPhone camera or the Android Expo Go scanner. Use synthetic data in Expo Go and back up before changing clients. See [WSL and distribution](docs/distribution.md).
+Use Node 26 and npm 11. Run `npm ci` on a fresh checkout, then `npm run iphone` for this WSL2 Wi-Fi setup or `npm start` for standard Expo Go environments. Open the QR code with the iPhone camera or the Android Expo Go scanner. Use synthetic data in Expo Go and back up before changing clients. See [WSL and distribution](docs/distribution.md).
 
 - [Product and visual decisions](docs/product.md)
 - [Data model and security boundaries](docs/architecture.md)
