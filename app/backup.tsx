@@ -6,7 +6,16 @@ import { File, Paths } from "expo-file-system";
 import { shareAsync } from "expo-sharing";
 import { router } from "expo-router";
 import { useBook } from "../src/context";
-import { seal, open, limit } from "../src/security";
+import { inspectBackup, summary } from "../src/store";
+import {
+  seal,
+  open,
+  maxFileBytes,
+  maxBackupMiB,
+  validKey,
+  keyBytes,
+  nonceBytes,
+} from "../src/security";
 import { s, Page, Button, Field, confirm } from "../src/ui";
 export default function Backup() {
   const { b, save, store } = useBook();
@@ -20,14 +29,20 @@ export default function Backup() {
     } catch {
       Alert.alert(
         "Backup operation failed",
-        "Check the key, file version, available space and size. Only valid People Memory v1 backups up to 16 MiB of data are supported.",
+        `Check the key, file version, available space and size. The backup limit is ${maxBackupMiB} MiB before Base64 encoding.`,
       );
     } finally {
       wait(false);
     }
   }
   async function prepare() {
-    show(seal(b, await getRandomBytesAsync(32), await getRandomBytesAsync(24)));
+    show(
+      seal(
+        b,
+        await getRandomBytesAsync(keyBytes),
+        await getRandomBytesAsync(nonceBytes),
+      ),
+    );
   }
   async function share() {
     if (!backup) return;
@@ -51,10 +66,17 @@ export default function Backup() {
     if (result.canceled) return;
     const f = new File(result.assets[0].uri);
     try {
-      if (!f.size || f.size > 4 + 4 * Math.ceil(limit / 3)) throw Error();
-      const data = open(await f.text(), secret.trim());
+      if (!f.size || f.size > maxFileBytes) throw Error();
+      const data = inspectBackup(open(await f.text(), secret.trim()));
+      if (b.people.length && !data.people.length) {
+        Alert.alert(
+          "Empty backup",
+          "This file contains no people. Your records have been kept.",
+        );
+        return;
+      }
       confirm(
-        "Replace all records and pictures with this backup? Your current PIN will stay in place.",
+        `On this device\n${summary(b)}\n\nIn this backup\n${summary(data)}\n\nRestoring replaces all records, labels and tags. Your PIN stays in place.`,
         () =>
           save(
             () => store.restore(data),
@@ -116,7 +138,8 @@ export default function Backup() {
       <View style={s.card}>
         <Text style={s.title}>Restore</Text>
         <Text style={s.muted}>
-          Restore replaces your current records. Export a copy first.
+          Moving from another preview or device? Export there first. Review the
+          counts here before replacing your records.
         </Text>
         <Field
           label="Recovery key"
@@ -128,7 +151,7 @@ export default function Backup() {
         />
         <Button
           title="Choose backup file"
-          disabled={busy || secret.trim().length !== 64}
+          disabled={busy || !validKey(secret.trim())}
           onPress={() => run(restore)}
         />
       </View>

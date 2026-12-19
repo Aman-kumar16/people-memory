@@ -7,7 +7,7 @@ import React, {
 } from "react";
 import { AppState, Alert, Modal, Text, View, Keyboard } from "react-native";
 import * as Secure from "expo-secure-store";
-import { Pin, attempt, pinRecord } from "./security";
+import { Pin, attempt, pinRecord, pinDigits, pinSaltBytes } from "./security";
 import { getRandomBytesAsync } from "expo-crypto";
 import { Button, Field, s, paper } from "./ui";
 const key = "people-memory.pin.v1";
@@ -73,7 +73,7 @@ export function Gate({ children }: { children: ReactNode }) {
     try {
       if (!verify(old)) return false;
       if (pin) {
-        write(pinRecord(pin, await getRandomBytesAsync(32)));
+        write(pinRecord(pin, await getRandomBytesAsync(pinSaltBytes)));
         setEnabled(true);
       } else await clear();
       return true;
@@ -120,12 +120,12 @@ export function Gate({ children }: { children: ReactNode }) {
             keyboardType="number-pad"
             value={input}
             onChangeText={setInput}
-            maxLength={6}
+            maxLength={pinDigits}
           />
           <Button
             title="Unlock"
             mode="main"
-            disabled={input.length !== 6}
+            disabled={input.length !== pinDigits}
             onPress={unlock}
           />
         </View>

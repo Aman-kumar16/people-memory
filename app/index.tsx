@@ -4,14 +4,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Star, useBook } from "../src/context";
 import { s, Button, Avatar, Field, paper, green } from "../src/ui";
-import { search, sorts } from "../src/search";
+import { search, sortLabels, nextSort, SortOrder } from "../src/search";
 export default function Home() {
   const { b } = useBook();
   const [q, setQ] = useState(""),
-    [sort, setSort] = useState(0),
+    [sort, setSort] = useState<SortOrder>("name"),
     [stars, setStars] = useState(false);
   const rows = search(b, q, sort).filter((r) => !stars || r.p.star);
-  if (!sort) rows.sort((a, b) => b.p.star - a.p.star);
+  if (sort === "name") rows.sort((a, b) => b.p.star - a.p.star);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: paper }}>
       <FlatList
@@ -74,8 +74,8 @@ export default function Home() {
                 onPress={() => setStars(true)}
               />
               <Button
-                title={"↕ " + sorts[sort]}
-                onPress={() => setSort((sort + 1) % 3)}
+                title={"↕ " + sortLabels[sort]}
+                onPress={() => setSort(nextSort)}
               />
             </View>
           </View>
@@ -94,9 +94,10 @@ export default function Home() {
         }
         renderItem={({ item: { p, preview, found }, index }) => (
           <View style={{ gap: 8 }}>
-            {!sort && (index === 0 || rows[index - 1].p.star !== p.star) && (
-              <Text style={s.section}>{p.star ? "Starred" : "Everyone"}</Text>
-            )}
+            {sort === "name" &&
+              (index === 0 || rows[index - 1].p.star !== p.star) && (
+                <Text style={s.section}>{p.star ? "Starred" : "Everyone"}</Text>
+              )}
             <View style={[s.card, s.row, { padding: 13 }]}>
               <Pressable
                 accessibilityRole="button"

@@ -9,6 +9,8 @@ import { useBook } from "../src/context";
 import { duplicate } from "../src/search";
 import { blank } from "../src/store";
 import { s, Button, Field, Page, Avatar, confirm } from "../src/ui";
+const avatarPixels = 320;
+const jpegQuality = 0.8;
 export default function Edit() {
   const { b, store, save } = useBook();
   const id = Number(useLocalSearchParams().id) || undefined;
@@ -53,11 +55,11 @@ export default function Edit() {
       const file = result.assets[0];
       cache.push(file.uri);
       const img = await ImageManipulator.manipulate(file.uri)
-        .resize({ width: 320, height: 320 })
+        .resize({ width: avatarPixels, height: avatarPixels })
         .renderAsync();
       const jpeg = await img.saveAsync({
         format: SaveFormat.JPEG,
-        compress: 0.8,
+        compress: jpegQuality,
         base64: true,
       });
       cache.push(jpeg.uri);

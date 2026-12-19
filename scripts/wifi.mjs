@@ -1,6 +1,6 @@
 // Windows Node process. Close the listener when the WSL parent exits.
 import { connect, createServer } from "node:net";
-const [host, mask, port] = process.argv.slice(2);
+const [host, mask, port, wifiPort] = process.argv.slice(2);
 process.stdin.resume();
 process.stdin.once("end", () => process.exit());
 function subnet(ip) {
@@ -29,4 +29,4 @@ relay.once("error", (error) => {
   console.error("Windows Wi-Fi listener failed:", error.message);
   process.exit(1);
 });
-relay.listen(8181, host, () => console.log("ready"));
+relay.listen(Number(wifiPort), host, () => console.log("ready"));

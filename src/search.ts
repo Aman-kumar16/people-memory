@@ -20,8 +20,17 @@ export function history(b: Book, id: number, q = "", tag = 0) {
 export function label(b: Book, id: number) {
   return b.labels.find((t) => t.id === id)?.name ?? "";
 }
-export const sorts = ["A–Z", "Added", "Interacted"];
-export function search(b: Book, q: string, sort: number) {
+export const sorts = ["name", "added", "interacted"] as const;
+export type SortOrder = (typeof sorts)[number];
+export const sortLabels: Record<SortOrder, string> = {
+  name: "A–Z",
+  added: "Added",
+  interacted: "Interacted",
+};
+export function nextSort(order: SortOrder): SortOrder {
+  return sorts[(sorts.indexOf(order) + 1) % sorts.length];
+}
+export function search(b: Book, q: string, sort: SortOrder) {
   return b.people
     .map((p) => {
       const latest = history(b, p.id)[0];
@@ -57,9 +66,9 @@ export function search(b: Book, q: string, sort: number) {
     .filter((x) => x.match)
     .sort(
       (a, b) =>
-        (sort === 1
+        (sort === "added"
           ? b.p.created - a.p.created || b.p.id - a.p.id
-          : sort === 2
+          : sort === "interacted"
             ? (b.latest?.at ?? -Infinity) - (a.latest?.at ?? -Infinity)
             : 0) || a.p.name.localeCompare(b.p.name),
     );

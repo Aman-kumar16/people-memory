@@ -3,10 +3,11 @@ import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import migrations from "./migrations.json";
 import { people, notes, tags, labels, facts, links } from "./schema";
+const maxPhotoCharacters = 300_000;
 const id = z.int().positive(),
   required = z.string().trim().min(1),
   str = z.string(),
-  time = z.int().min(-8640000000000000).max(8640000000000000);
+  time = z.int().refine((value) => Number.isFinite(new Date(value).getTime()));
 const person = z.strictObject({
   id,
   name: required,
@@ -15,7 +16,7 @@ const person = z.strictObject({
   birthday: str,
   category: str,
   description: str,
-  photo: str.max(300000).regex(/^(?:\/9j\/[A-Za-z0-9+/]*={0,2})?$/),
+  photo: str.max(maxPhotoCharacters).regex(/^(?:\/9j\/[A-Za-z0-9+/]*={0,2})?$/),
   star: z.union([z.literal(0), z.literal(1)]),
   created: time,
 });
@@ -36,6 +37,45 @@ const snapshot = z.strictObject({
   labels: term.array(),
   links: z.strictObject({ note: id, tag: id }).array(),
 });
+// Inspect before asking for replacement. SQLite remains the final authority
+// on constraints when the replacement transaction runs.
+export function inspectBackup(input: unknown) {
+  const data = snapshot.parse(input);
+  function ids(rows: { id: number }[]) {
+    const keys = new Set(rows.map((r) => r.id));
+    if (keys.size !== rows.length) throw Error("Duplicate identifier");
+    return keys;
+  }
+  const personIds = ids(data.people),
+    noteIds = ids(data.notes),
+    labelIds = ids(data.labels),
+    tagIds = ids(data.tags);
+  ids(data.facts);
+  const pairs = new Set(data.links.map((l) => l.note + ":" + l.tag));
+  if (
+    data.notes.some((n) => !personIds.has(n.person)) ||
+    data.facts.some(
+      (f) => !personIds.has(f.person) || !labelIds.has(f.label),
+    ) ||
+    data.links.some((l) => !noteIds.has(l.note) || !tagIds.has(l.tag)) ||
+    pairs.size !== data.links.length
+  )
+    throw Error("Invalid backup relationships");
+  return data;
+}
+export function summary(data: Book) {
+  function count(n: number, noun: string, plural = noun + "s") {
+    return n + " " + (n === 1 ? noun : plural);
+  }
+  return [
+    count(data.people.length, "person", "people"),
+    count(data.notes.length, "conversation"),
+    count(data.facts.length, "detail"),
+    count(data.people.filter((p) => p.photo).length, "photo"),
+    count(data.labels.length, "label"),
+    count(data.tags.length, "tag"),
+  ].join(" · ");
+}
 export type Person = typeof people.$inferSelect;
 export type Note = typeof notes.$inferSelect;
 export type Fact = typeof facts.$inferSelect;
@@ -51,7 +91,7 @@ export const blank = {
   star: 0,
 };
 export class Store {
-  db: ReturnType<typeof drizzle>;
+  private readonly db: ReturnType<typeof drizzle>;
   constructor(client: Parameters<typeof drizzle>[0]) {
     this.db = drizzle(client);
     const db = this.db;
@@ -62,7 +102,10 @@ export class Store {
         db.get<Record<string, number>>(sql.raw("PRAGMA user_version")),
       )[0],
     );
+    if (!Number.isSafeInteger(version) || version < 0)
+      throw Error("Invalid database version");
     if (version > migrations.length) throw Error("Database requires newer app");
+    if (version === migrations.length) return;
     db.transaction((tx) => {
       migrations.slice(version).forEach((script) => {
         for (const stmt of script.split("--> statement-breakpoint"))
@@ -144,7 +187,15 @@ export class Store {
     this.db.delete(table).where(eq(table.id, key)).run();
   }
   restore(input: unknown) {
-    const b = snapshot.parse(input);
+    const b = inspectBackup(input);
+    if (
+      !b.people.length &&
+      this.db.select({ id: people.id }).from(people).limit(1).all().length
+    )
+      throw Error("Cannot replace existing people with an empty backup");
+    this.replace(b);
+  }
+  private replace(b: Book) {
     this.db.transaction((tx) => {
       for (const t of [people, tags, labels]) tx.delete(t).run();
       for (const r of b.people) tx.insert(people).values(r).run();
@@ -156,7 +207,7 @@ export class Store {
     });
   }
   clear() {
-    this.restore({
+    this.replace({
       people: [],
       tags: [],
       labels: [],
