@@ -1,36 +1,34 @@
-# Implementation and acceptance
+# Testing People Memory
+
+## V1 verification
+
+The [release commit](https://github.com/Aman-kumar16/people-memory/commit/3f85fb5e500af511ffa2f436590220e64c33fbd1) passed [main CI](https://github.com/Aman-kumar16/people-memory/actions/runs/50631879929) and [tag CI](https://github.com/Aman-kumar16/people-memory/actions/runs/50631880314). Windows checks and Ubuntu CI passed for both native exports. The maintainer completed physical acceptance of the stabilization changes on iPhone.
+
+Run `npm run check` with Node 26 for strict application type checking, ESLint and the 11 V1 tests. Run `npm test` for the tests alone.
+
+| Suite | Coverage |
+| --- | --- |
+| [Core](../tests/core.test.ts) | SQLite constraints, populated migrations, rollback, persistence, search, tags, PIN retry delays, encrypted transfer, invalid files and legacy data |
+| [Interface](../tests/ui.test.ts) | Form validation, navigation, contact permission changes, picker cancellation and long press confirmations |
+
+The core suite runs the Drizzle Expo driver with a Node SQLite adapter. The UI suite renders React components with mocked native controls. Use the device checklist for operating system dialogs and gestures.
 
 ## Safe local testing
 
-The maintainer completed physical acceptance of the V1 stabilization changes on iPhone. The checklist below is reusable for future releases. Local and hosted Expo Go sessions can share the database and PIN. A different QR or Git branch does not guarantee isolation.
+Local and hosted sessions may use the same notebook and PIN. Export a backup from the original installation before switching. Keep the recovery key separate and preserve the original installation. See [running locally](../README.md#run-locally).
 
-Keep the original installation intact. Export an encrypted backup in Beta 1, keep its key separately in a password manager and keep the PIN too. Use a separate test device or clean Android emulator with synthetic contacts and records only. If none is available, stick to the automated checks. Never clear Expo Go storage or restore over a real notebook for testing.
-
-In Windows CMD on the stabilization branch run npm ci if needed, then npm start. Scan the Metro QR on the test device. If any real data appears, stop without making changes. Use only a synthetic Beta 1 backup for restore tests.
-
-[Beta 1](beta-1.md) was published on 19 December 2026 for testing in Expo Go on iOS and Android. See the [release audit](development-workflow.md#verified-release) for the verified QR and CI results.
-
-- [x] Reference review, Expo SDK configuration, strict TypeScript and Router.
-- [x] Normalized schema, migrations, CRUD, contacts picker and image processing.
-- [x] Search, sorting, history, shared vocabulary and detail screens.
-- [x] SecureStore PIN, encrypted export, transactional restore and confirmed wipe.
-- [x] Local checks, CI workflow and platform bundle validation.
-- [x] Test on-disk reopen, cross-database recovery, empty restore guard and failed import rollback.
-- [ ] From native Windows, run npm start and verify both phones can load the local QR and receive a Metro reload on trusted Wi-Fi.
-- [x] V1 stabilization acceptance on iPhone, reported by the maintainer.
-- [ ] Android hardware acceptance with synthetic data.
-- [x] Publish `v1.0.0-beta.1` on `expo-go-test` and verify both hosted bundles and all 49 asset hashes.
-- [ ] Scan hosted QR on iPhone and Android with Metro stopped. Verify a fresh launch.
-- [x] Confirm that GitHub Actions passed for the tagged release commit (`d8fc54d`) and main (`4399093`).
-
-The Node test runner exercises the Drizzle Expo driver with a small node:sqlite statement adapter, including migration from populated v1, constraints, rollback, CRUD, search, PIN delays, wrong keys and tampering. The editor test renders with mocked native controls using react-test-renderer (deprecated). UI tests also cover permission changes, picker cancellation and long press confirmations. These tests do not execute device APIs, validate layouts or constitute a security audit.
+On a phone that already contains records, use fictional profiles for add, search and delete tests. Reserve restore, full wipe and failed PIN tests for a disposable notebook on a clean emulator or separate test device. Never clear Expo Go storage as a troubleshooting shortcut.
 
 ## Physical checklist
 
-- [ ] Scan QR, cold launch, inspect safe areas, font scaling, screen reader controls, keyboard dismissal and back gestures. After loading, exercise storage with connectivity off.
-- [ ] Check for no prompt before import. Deny, limit, grant and cancel contact access. Check Open Settings when blocked, device restrictions where available and manual entry. Import a selected contact, review duplicate warnings, add a photo, edit, star, restart and verify persistence.
-- [ ] Record two conversations out of order. Change date and time, add multiple tags, open full text and verify latest preview, search across all fields and each sort order.
-- [ ] Reuse, rename and delete tags without losing notes. Restore a synthetic Beta 1 backup and check that legacy details and labels are absent from profiles, settings and search.
-- [ ] Read the password manager warning. Enable, change and disable PIN. Verify cold launch, five wrong attempts, timeout across restart, manual lock and app switcher. Return from image, contact, date, file and share dialogs with PIN enabled.
-- [ ] Save an encrypted file and key separately. Cancel restore and try wrong key, truncated data and unknown version. Verify unchanged data. Restore a valid file across platforms and verify pictures, times, tags and destination PIN. Check hidden facts by restoring a fresh export into a disposable Beta 1 installation.
-- [ ] Cancel and confirm photo and tag removal. Test normal taps and long presses on people and conversations. Cancel both prompts, then confirm and check that unrelated profiles and shared tags survive. Repeat via the existing delete buttons. Cancel erase, then confirm and restart. Check empty records, no PIN, and external backup still available.
+Use this checklist for each release. Record the platform, client and tested version separately. Android hardware acceptance and a fresh launch of the hosted V1 group are separate from CI and download verification.
+
+- [ ] Scan the Metro QR on trusted Wi-Fi and verify reload. Stop Metro, open the hosted QR and check the version in Settings. After loading, try reading and writing offline.
+- [ ] Check safe areas, font scaling, screen reader controls, keyboard dismissal and back gestures.
+- [ ] Confirm import prompts only on tap. Try denial, limited access, full access, cancellation and Open Settings. Verify manual entry, duplicate warnings, photo selection, starring and restart.
+- [ ] Enter conversations out of order. Check previews, timestamps, search, sort order and tag filtering. Rename and remove tags without losing notes.
+- [ ] Cancel and confirm photo removal. Test taps and long presses, then confirm that deleting fictional records preserves unrelated profiles and shared tags.
+- [ ] Test PIN changes, cold launch, manual lock and app switching. Return from contact, image, date, file and sharing dialogs. On a disposable notebook verify the delay after five failures across restart.
+- [ ] With synthetic backups, test cancellation, wrong keys, truncated files, unknown versions and cross-platform restore. Check photos, timestamps, tags and destination PIN.
+- [ ] Restore synthetic Beta 1 data. Confirm details stay hidden in V1 and survive a round trip back to a disposable Beta 1 notebook.
+- [ ] On a disposable notebook, cancel a wipe, then confirm it. Restart and verify empty records, cleared PIN and retained external backup.

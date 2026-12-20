@@ -1,21 +1,41 @@
-# Local architecture
+# How People Memory stores a notebook
 
-Expo Router stack → shared native controls and forms → synchronous repository → Drizzle on Expo SQLite. One connection enables foreign keys before migrations. A small personal address book fits in memory. Refresh a snapshot after writes, derive previews, filtering and ordering in JS. IDs are local integers. People own conversations and facts by cascading foreign keys. Facts reference reusable labels, with deletion restricted until reassigned or removed. Conversations and tags join through a composite key. Tag deletion cascades only to links. Index history by person and timestamp and reverse tag and label lookups. Store compressed JPEGs as base64 alongside people for atomic replacement. This trades memory for simpler backup consistency.
+![Application architecture](images/architecture.svg)
 
-Use generated SQL with a bundled journal, applied once in order inside a transaction. Validate decrypted snapshots before replacing rows in a single transaction. PIN state is device-only and survives restore. No cloud dependency.
+## A write from screen to disk
 
-## Persistence boundary
+1. [Expo Router](../app/_layout.tsx) renders the PIN gate around the data provider and screens. When a PIN is enabled, the initial unlock precedes opening the notebook.
+2. [React context](../src/context.tsx) opens one connection to `memory.db` and exposes the current snapshot, the store and a shared save function.
+3. [Store](../src/store.ts) validates person, conversation and vocabulary inputs using Zod. Drizzle sends the writes to Expo SQLite. For a conversation edit, updating the note, replacing previous tag links and inserting the selected links form a single transaction. An invalid tag rolls back the edit.
+4. After a successful write, the provider reads a new snapshot and runs any navigation callback. [Search](../src/search.ts) filters this snapshot locally. Notes sort by descending timestamp, then descending ID to break ties.
 
-Routes in app/ read a shared snapshot from src/context.tsx. src/store.ts validates input with Zod and owns writes. SQLite user_version counts journal entries. bundle.mjs packages Drizzle Kit SQL as JSON so Metro needs no SQL loader. Version 1 creates six tables and seeds editable labels once. Version 2 indexes global note order. Unknown newer versions fail closed. IDs, relationships and images round-trip. At this scale synchronous reads simplify consistency. Large histories can stall rendering. Move to paginated queries and streaming exports before scaling up.
+The snapshot keeps reads simple for a personal notebook. It includes photos, so read and export memory use grows with the collection.
 
-The app checks contact permission only when import starts. Limited access uses the system picker. Expo groups restricted and denied iOS access together. When another request is unavailable, the user can open Settings or continue manually.
+## Schema and upgrades
 
-The stabilization UI omits legacy facts and labels from navigation, search and restore counts. They remain in SQLite and PM1 backups. Deleting their owner still cascades to facts. A confirmed restore replaces the entire notebook, including hidden data.
+The [six-table schema](../src/schema.ts) uses integer IDs and foreign keys. A composite primary key prevents duplicate note and tag pairs. Deleting a tag removes its links and leaves notes intact. Deleting a person removes that person's notes, links and legacy facts. Referenced labels cannot be deleted while in use.
 
-Import is one selected contact at a time, copying the full name and first phone and email into an editable draft. A matching name, phone or email triggers a warning. Pictures are chosen separately. Birthdays are free text to allow unknown years. Dates on notes are epoch milliseconds displayed locally. Global search returns matching people and passes a matching note query to history. A–Z groups stars first. Added and Interacted sort the entire filtered list.
+[Drizzle Kit](../drizzle.config.ts) generates SQL. [The bundler](../bundle.mjs) follows the migration journal and normalizes line endings for Metro. At startup the store enables foreign keys and secure deletion, then reads SQLite's `user_version`. It applies outstanding migrations and advances the version in one transaction. A newer unknown version stops initialization.
 
-## Threat model
+| Schema | Change |
+| --- | --- |
+| 1 | Six tables, constraints and lookup indexes. The store seeds three labels only on initial setup. |
+| 2 | Adds the `recent` index on conversation time and ID. Both Beta 1 and V1 use this schema. |
 
-The six-digit PIN gates the interface on startup and inactivity. The verifier uses SHA-256 with 32 random bytes stored alongside it in [SecureStore](https://docs.expo.dev/versions/latest/sdk/securestore/). No plaintext PIN is persisted. Five failures start a persistent exponential delay capped at five minutes. This deters casual access only. Extraction of the verifier permits offline guessing. SQLite and photos are plaintext in the application sandbox. Use device encryption and a device passcode. App-switcher snapshots, debugging, compromised devices, OS backups and caches are outside this protection. Keychain items can outlive iOS uninstall. There is no PIN recovery. Deletion removes records with secure_delete enabled and clears SecureStore separately. It cannot guarantee physical erasure, remove external exports or clear system backups.
+V1 hides facts and labels from navigation, search and restore counts. The backup still includes both tables. Confirming a full restore replaces hidden records too.
 
-PM1 files contain a fixed prefix and Base64 of a 24-byte nonce followed by authenticated ciphertext and tag. Each export uses fresh native [Expo Crypto](https://docs.expo.dev/versions/latest/sdk/crypto/) asynchronous randomness for both nonce and independent 256-bit key. [Noble](https://github.com/paulmillr/noble-ciphers) supplies XChaCha20-Poly1305. The key stays out of the file and database. Avoid leaving it on the clipboard. The app checks version, size, encoding, authentication and schema, then enforces SQL constraints during transactional replacement. Export is in memory with a 16 MiB binary ceiling including nonce and tag. Larger notebooks cannot currently be exported. Images are 320px JPEG. Temporary files are cleaned on normal completion. Interruptions may leave cache files.
+## Native data
+
+[Contact import](../src/contacts.ts) checks access only on request. The iOS module represents restricted and denied access together. If the OS cannot prompt again, users can open Settings or enter data manually. Limited access uses the system picker.
+
+[Profile editing](../app/edit.tsx) copies a selected name, first phone and first email into the draft. The photo picker runs separately. The app resizes photos to 320 × 320 JPEGs and stores Base64 in the profile so a restore can replace photos and notes atomically.
+
+## PIN and backup protection
+
+The [PIN gate](../src/gate.tsx) protects the interface at startup and when the app becomes inactive. SecureStore holds a salted SHA-256 verifier and retry state. Five failures start a persistent delay that increases up to five minutes. The PIN is never stored in plaintext or included in backups. It cannot be recovered. The SQLite database and photos remain unencrypted in the app sandbox, so use a device passcode.
+
+[PM1](../src/security.ts) uses XChaCha20-Poly1305 from [Noble](https://github.com/paulmillr/noble-ciphers). Each export generates a fresh 256-bit key and 24-byte nonce with Expo Crypto. The file contains the `PM1.` prefix followed by Base64 of the nonce, ciphertext and authentication tag. The 64-character hexadecimal recovery key stays separate. The binary payload limit is 16 MiB before Base64 encoding.
+
+[Restore](../app/backup.tsx) checks the file size, format, authentication, schema, IDs and relationships before displaying counts. An empty backup cannot replace a populated notebook. After confirmation, SQLite enforces constraints during transactional replacement. The destination PIN remains in place. A failed transaction preserves the previous notebook.
+
+External backups survive a local wipe. Temporary files are cleaned up during normal operation, but interruption can leave cached files. SQLite secure deletion does not guarantee physical erasure or remove system backups.

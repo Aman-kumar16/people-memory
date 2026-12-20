@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="418" viewBox="0 0 1140 418" role="img">
+<title>On-device architecture and backup paths</title>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#64714c"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="1140" height="418" rx="22" fill="#f1f1e9"/>
+<rect x="32" y="32" width="312" height="90" rx="16" fill="white"/>
+<text x="188" y="68" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">PIN gate</text>
+<text x="188" y="97" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Startup and inactivity</text>
+<rect x="414" y="32" width="312" height="90" rx="16" fill="#e1e9ce"/>
+<text x="570" y="68" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">Expo Router</text>
+<text x="570" y="97" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Screens and shared controls</text>
+<rect x="796" y="32" width="312" height="90" rx="16" fill="white"/>
+<text x="952" y="68" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">Backup and restore</text>
+<text x="952" y="97" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Export or validate a snapshot</text>
+<rect x="32" y="164" width="312" height="90" rx="16" fill="white"/>
+<text x="188" y="200" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">SecureStore</text>
+<text x="188" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">PIN verifier and retry state</text>
+<rect x="414" y="164" width="312" height="90" rx="16" fill="#e1e9ce"/>
+<text x="570" y="200" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">React context</text>
+<text x="570" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Notebook snapshot and save</text>
+<rect x="796" y="164" width="312" height="90" rx="16" fill="#fcecf0"/>
+<text x="952" y="200" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">PM1 file</text>
+<text x="952" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Encrypted with a fresh key</text>
+<rect x="32" y="296" width="312" height="90" rx="16" fill="white"/>
+<text x="188" y="332" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">Search and sort</text>
+<text x="188" y="361" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">In-memory filters and previews</text>
+<rect x="414" y="296" width="312" height="90" rx="16" fill="#e1e9ce"/>
+<text x="570" y="332" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">Store</text>
+<text x="570" y="361" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Zod validation and Drizzle ORM</text>
+<rect x="796" y="296" width="312" height="90" rx="16" fill="#e1e9ce"/>
+<text x="952" y="332" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">SQLite</text>
+<text x="952" y="361" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">memory.db · six tables</text>
+<path d="M344 77H411" fill="none" stroke="#64714c" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M188 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M570 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M726 77H793" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M952 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M570 254V293" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M726 341H793" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M414 209H375V341H347" fill="none" stroke="#64714c" stroke-width="2.5" marker-end="url(#end)"/>
+</svg>
