@@ -28,7 +28,7 @@ V1 hides facts and labels from navigation, search and restore counts. The backup
 
 [Contact import](../src/contacts.ts) checks access only on request. The iOS module represents restricted and denied access together. If the OS cannot prompt again, users can open Settings or enter data manually. Limited access uses the system picker.
 
-[Profile editing](../app/edit.tsx) copies a selected name, first phone and first email into the draft. The photo picker runs separately. The app resizes photos to 320 × 320 JPEGs and stores Base64 in the profile so a restore can replace photos and notes atomically.
+[Profile editing](../app/edit.tsx) copies the selected contact's name, first phone number and first email address into the draft. The photo picker runs separately. The app resizes photos to 320 by 320 pixels and stores each JPEG as Base64 in the profile so a restore can replace photos and notes in one transaction.
 
 ## PIN and backup protection
 

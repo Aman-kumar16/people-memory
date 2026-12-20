@@ -1,7 +1,7 @@
 # Development workflow
 
 - [Run locally](../README.md#run-locally)
-- [Device tests](testing.md)
+- [Developer testing guide](testing.md)
 - [Stable release and rollback](v1.md)
 
 ## Local development
@@ -15,7 +15,7 @@ Start Metro with `npm start`. Scan the terminal QR in Expo Go and keep the termi
 1. Start a branch from current `main`. Use fictional fixtures for local checks, tests and documentation.
 2. Keep navigation in [app](../app/), shared controls in [src/ui.tsx](../src/ui.tsx) and write validation in [src/store.ts](../src/store.ts).
 3. For schema changes, edit [src/schema.ts](../src/schema.ts) and run `npm run generate`. Inspect the new SQL. Commit the additive migration, Drizzle metadata and regenerated [migration bundle](../src/migrations.json) together. Preserve released migrations and test upgrades from a populated database.
-4. Run `npm run check`. Test affected device behavior using the [acceptance checklist](testing.md).
+4. Run `npm run check`. Use the [device checklist](testing.md#device-checklist) to test the features affected by the change.
 
 ## Continuous integration
 

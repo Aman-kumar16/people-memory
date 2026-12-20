@@ -24,3 +24,7 @@ dist/
 credentials.json
 /android/
 /ios/
+
+# Local copies of the project overview
+/docs/People Memory.docx
+/docs/People Memory.pdf

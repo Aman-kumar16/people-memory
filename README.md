@@ -1,20 +1,24 @@
 # People Memory
 
-**People Memory is an offline notebook for iPhone and Android that helps you pick up where you left off with someone.**
+**People Memory is an offline notebook that helps you pick up where you left off with someone.**
+
+I built it with React Native, TypeScript and Expo. Profiles, photos and conversations live in SQLite on the device. You can search your notes without an account or a network connection.
+
+[Try the V1 demo](#try-it-in-expo-go) or explore the [architecture](#architecture) and [database design](#sqlite-data-model).
 
 ## Why I built it
 
-I know how it feels when someone asks about something I mentioned once, weeks ago. It tells me they were listening and that what mattered to me stayed with them. I wanted to be better at doing that for the people in my life.
+I love it when someone asks about something I mentioned once, weeks ago. It tells me they were listening and that what mattered to me stayed with them. I wanted to do that more often for the people in my life.
 
-Imagine a friend tells you he's thinking about changing jobs. As you talk, he mentions that his daughter has started saving her bedtime stories for the weekend because he gets home too late to read to her. What he wants most from the new job is to be home in time to put her to bed.
+Imagine a friend tells you he's thinking about changing jobs. He gets home so late that his daughter saves her bedtime stories for the weekend. What he wants most from the new job is to be home in time to read to her.
 
-Two months later, you're meeting for lunch. You remember the job search. It's the detail about the bedtime stories that might have slipped your mind. While you wait for him, you open his profile in People Memory and glance at the note you wrote after your last conversation.
-
-When he tells you he took the job, you know what to ask next.
+Two months later, you're meeting for lunch. You remember the job search. A quick glance at your last note brings back the bedtime stories. When he tells you he took the job, you know what to ask next.
 
 > Have you two been getting to read together on weeknights?
 
-That's why I built People Memory. A few words after a conversation and a quick glance before the next one can help me remember what a change in someone's life actually meant to them. Over time, I think those small moments of being remembered are part of what keeps people close.
+That's what I want to remember about the people I care about. A few words after a conversation help me hold on to why something mattered to them.
+
+## Inside the app
 
 | People | Profile and history | Record a conversation |
 | :---: | :---: | :---: |
@@ -28,10 +32,7 @@ I personally tested People Memory on my iPhone using Expo Go.
 
 <a href="https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&amp;groupId=a179ec50-e47b-49b6-86c7-cc705b473599"><img src="docs/images/expo-go-v1.svg" width="240" alt="Scan to open People Memory 1.0.0 in Expo Go"></a>
 
-On iPhone, scan the code with the Camera app and open it in [Expo Go](https://expo.dev/go). Use a client compatible with **Expo SDK 58**. The first download needs internet. Once loaded, you can add, edit and search records offline.
-
-- [Enlarge the V1.0.0 QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=a179ec50-e47b-49b6-86c7-cc705b473599).
-- Review the [release source](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0) and [automated checks](https://github.com/Aman-kumar16/people-memory/actions/runs/50631880314).
+Open this page on a computer and scan the QR code with the iPhone Camera. Open the link in [Expo Go](https://expo.dev/go) with support for **Expo SDK 58**. The first download needs internet. Once loaded, you can add, edit and search records offline.
 
 ## Find a conversation by what you remember
 
@@ -43,6 +44,8 @@ A long press on a person or conversation opens a confirmation before deletion. R
 
 ## Architecture
 
+When you edit a conversation, the store saves the note and its tag assignments in one transaction. If a tag reference is invalid, SQLite rolls back the edit. After a successful save, React refreshes the notebook so search results and profile previews reflect the same data.
+
 ![Data flow from Expo Router through React context and the validated store to SQLite, with separate PIN and backup paths](docs/images/architecture.svg)
 
 | Layer | Implementation |
@@ -51,31 +54,32 @@ A long press on a person or conversation opens a confirmation before deletion. R
 | State and search | [React context](src/context.tsx) refreshes a notebook snapshot after each write. [Search and sorting](src/search.ts) run in memory. |
 | Persistence | [Store](src/store.ts) validates input with Zod and writes through Drizzle ORM to Expo SQLite. A note and its tag links commit together. |
 | Device integration | [Contact import](src/contacts.ts) checks permission on demand. [Profile editing](app/edit.tsx) resizes selected photos before saving. |
-| Access and portability | [PIN gate](src/gate.tsx) uses SecureStore. [Backup and restore](app/backup.tsx) uses authenticated encryption and a separate recovery key. |
+| Access | The [PIN gate](src/gate.tsx) stores the PIN verifier and retry state in SecureStore. |
+| Backup and restore | The [backup screen](app/backup.tsx) encrypts the current snapshot. On restore, it decrypts and validates the file, asks for confirmation, then calls `store.restore` through the context's `save` function. |
 
 ### SQLite data model
 
-The app creates `memory.db` on first launch and applies the [bundled migrations](src/migrations.json) in order. No database server or manual table setup is required.
+The app creates `memory.db` when the notebook first opens and applies the [bundled migrations](src/migrations.json) in order. Four tables support everyday use. Two preserve personal details from Beta 1.
 
 ```mermaid
 erDiagram
-    people ||--o{ notes : owns
+    people ||..o{ notes : owns
     notes ||--o{ links : has
     tags ||--o{ links : categorizes
-    people ||--o{ facts : retains
-    labels ||--o{ facts : describes
+    people ||..o{ facts : retains
+    labels ||..o{ facts : describes
 ```
 
-| Table | Keys | Purpose |
+| Table | Purpose | Relationships |
 | --- | --- | --- |
-| `people` | `id` | Profile, contact fields, compressed photo, star and creation time |
-| `notes` | `id`, `person` references `people.id` | Conversation title, body and timestamp |
-| `tags` | `id` | Reusable names with a unique index on lowercase names |
-| `links` | `(note, tag)` | Composite primary key linking a conversation to a tag once |
-| `facts` | `id`, `person`, `label` | Preserved personal details from earlier notebooks |
-| `labels` | `id` | Names referenced by preserved facts |
+| `people` | Profiles, contact details, photos and stars | One person can have many conversations. |
+| `notes` | Conversation text, optional title and timestamp | Each note belongs to one person. |
+| `tags` | Reusable names such as Work or Travel | A tag can apply to conversations across profiles. |
+| `links` | Assignments of tags to notes | Each pair of note and tag IDs can appear only once. |
+| `facts` (legacy) | Personal details such as "Photography" | Each fact belongs to one person and has one label. |
+| `labels` (legacy) | Categories such as "Hobby" | Many facts can share a label. |
 
-Deleting a person cascades to their notes, note links and facts. Shared tags survive. V1 keeps facts and labels in the database and backups while excluding them from the interface and search. See the [schema](src/schema.ts) and [storage design](docs/architecture.md).
+Deleting a person removes their notes, tag assignments and facts. Shared tags and labels remain. V1 preserves facts and labels in backups and restores but hides them from screens and search. See the [schema](src/schema.ts) and [storage design](docs/architecture.md).
 
 ### Privacy and backups
 
@@ -96,9 +100,9 @@ npm start
 
 Keep Metro running and scan the terminal QR code on the same trusted Wi-Fi network. For the exact published source, run `git switch --detach v1.0.0` before `npm ci`.
 
-Local and hosted sessions may share records and PIN state. Back up before switching and use fictional records for testing. See [network troubleshooting](docs/distribution.md) and [safe device testing](docs/testing.md).
+## Testing and delivery
 
-## Development and delivery
+All 11 tests passed for [V1.0.0](docs/v1.md#v1-verification). The [database tests](tests/core.test.ts) cover upgrades with existing records, encrypted backup transfers and rollback after a failed restore. The [interface tests](tests/ui.test.ts) cover contact permissions, form validation and deletion confirmations.
 
 | Command | What it does |
 | --- | --- |
@@ -109,14 +113,13 @@ Local and hosted sessions may share records and PIN state. Back up before switch
 
 [GitHub Actions](.github/workflows/check.yml) runs on pushes and pull requests using Ubuntu and Node 26. It installs locked dependencies, verifies the migration bundle, runs checks and exports both platforms. Publishing to EAS Update is a separate manual step.
 
-V1 passed **11 automated tests**, including rollback on a failed restore, database upgrades, encrypted backup transfer, permission changes and deletion confirmations.
-
 ## Project guides
 
-- [Product decisions](docs/product.md)
+- [Features and screenshots](docs/product.md)
+- [Expo Go setup and troubleshooting](docs/distribution.md)
 - [Development workflow](docs/development-workflow.md)
-- [Tests](tests/)
-- [Release and rollback](docs/v1.md)
+- [Developer testing guide](docs/testing.md)
+- [V1 release notes, test results and rollback](docs/v1.md)
 
 ## Contact
 

@@ -1,34 +1,59 @@
-# Testing People Memory
+# Developer testing guide
 
-## V1 verification
+For a code change, run the automated checks and test the affected features on a device. For a release, complete the full device checklist and [export both native bundles](development-workflow.md#continuous-integration).
 
-The [release commit](https://github.com/Aman-kumar16/people-memory/commit/3f85fb5e500af511ffa2f436590220e64c33fbd1) passed [main CI](https://github.com/Aman-kumar16/people-memory/actions/runs/50631879929) and [tag CI](https://github.com/Aman-kumar16/people-memory/actions/runs/50631880314). Windows checks and Ubuntu CI passed for both native exports. The maintainer completed physical acceptance of the stabilization changes on iPhone.
+## Automated checks
 
-Run `npm run check` with Node 26 for strict application type checking, ESLint and the 11 V1 tests. Run `npm test` for the tests alone.
+After [setting up the project](../README.md#run-locally), run `npm run check` from the project root. This runs TypeScript, ESLint and both test suites. Use `npm test` to run just the tests.
 
-| Suite | Coverage |
+| Suite | What it checks |
 | --- | --- |
-| [Core](../tests/core.test.ts) | SQLite constraints, populated migrations, rollback, persistence, search, tags, PIN retry delays, encrypted transfer, invalid files and legacy data |
-| [Interface](../tests/ui.test.ts) | Form validation, navigation, contact permission changes, picker cancellation and long press confirmations |
+| [Core](../tests/core.test.ts) | SQLite constraints, upgrades with existing data, rollback, persistence, search, tags, PIN retry delays, encrypted transfers, invalid files and legacy data |
+| [Interface](../tests/ui.test.ts) | Form validation, navigation, contact permissions, picker cancellation and long press confirmations |
 
-The core suite runs the Drizzle Expo driver with a Node SQLite adapter. The UI suite renders React components with mocked native controls. Use the device checklist for operating system dialogs and gestures.
+The core tests run the Drizzle Expo driver with a Node SQLite adapter. The interface tests use mock native controls. Check system dialogs, permissions and gestures on a phone.
 
 ## Safe local testing
 
-Local and hosted sessions may use the same notebook and PIN. Export a backup from the original installation before switching. Keep the recovery key separate and preserve the original installation. See [running locally](../README.md#run-locally).
+Local and hosted versions can share the same notebook and PIN. Before switching versions, [export an encrypted backup](../README.md#privacy-and-backups), save the recovery key separately and keep the original installation. Clearing Expo Go storage can erase the notebook.
 
-On a phone that already contains records, use fictional profiles for add, search and delete tests. Reserve restore, full wipe and failed PIN tests for a disposable notebook on a clean emulator or separate test device. Never clear Expo Go storage as a troubleshooting shortcut.
+Use fictional contacts, notes and photos. **Run restore, wipe and failed PIN tests only in a disposable notebook** on a separate test device or clean emulator.
 
-## Physical checklist
+## V1 device results
 
-Use this checklist for each release. Record the platform, client and tested version separately. Android hardware acceptance and a fresh launch of the hosted V1 group are separate from CI and download verification.
+The maintainer tested People Memory on a physical iPhone using Expo Go. Both platform bundles passed [release checks](v1.md#v1-verification).
 
-- [ ] Scan the Metro QR on trusted Wi-Fi and verify reload. Stop Metro, open the hosted QR and check the version in Settings. After loading, try reading and writing offline.
-- [ ] Check safe areas, font scaling, screen reader controls, keyboard dismissal and back gestures.
-- [ ] Confirm import prompts only on tap. Try denial, limited access, full access, cancellation and Open Settings. Verify manual entry, duplicate warnings, photo selection, starring and restart.
-- [ ] Enter conversations out of order. Check previews, timestamps, search, sort order and tag filtering. Rename and remove tags without losing notes.
-- [ ] Cancel and confirm photo removal. Test taps and long presses, then confirm that deleting fictional records preserves unrelated profiles and shared tags.
-- [ ] Test PIN changes, cold launch, manual lock and app switching. Return from contact, image, date, file and sharing dialogs. On a disposable notebook verify the delay after five failures across restart.
-- [ ] With synthetic backups, test cancellation, wrong keys, truncated files, unknown versions and cross-platform restore. Check photos, timestamps, tags and destination PIN.
-- [ ] Restore synthetic Beta 1 data. Confirm details stay hidden in V1 and survive a round trip back to a disposable Beta 1 notebook.
-- [ ] On a disposable notebook, cancel a wipe, then confirm it. Restart and verify empty records, cleared PIN and retained external backup.
+On an Android phone, Expo Go reported `Remote update request not successful` before the notebook opened. The same issue occurred with the Beta 1 preview. The hosted Android manifest and bundle were verified separately. The cause of the device error remains unconfirmed.
+
+For a retest, record the Expo Go version, Android version and whether the hosted preview opens with Metro stopped. Keep device logs and personal screenshots out of Git.
+
+## Device checklist
+
+Record the platform, Expo Go version, app version and results for each device. Run `npm start` for the local version. Use the [hosted preview](distribution.md#hosted-preview) for release checks.
+
+### Launch and navigation
+
+- [ ] Connect the phone and computer to the same trusted Wi-Fi. Scan the terminal QR code and verify that the app reloads.
+- [ ] Stop Metro, open the hosted QR code and check the version in Settings. Disconnect from the network and verify that records can still be read and edited.
+- [ ] Check that controls remain visible around screen edges and with larger text. Test screen reader navigation, keyboard dismissal and back gestures.
+
+### People and conversations
+
+- [ ] Confirm that the contacts permission prompt appears only after tapping import. Test denial, limited access, full access, cancellation and Open Settings.
+- [ ] Add a person manually, check duplicate warnings, select a photo and star the profile. Restart the app and confirm the changes are still there.
+- [ ] Add conversations out of order. Check timestamps, previews, search results, sorting and tag filters. Rename and remove tags and confirm the notes remain intact.
+- [ ] Cancel photo removal, then confirm it. Test delete buttons and long presses. Verify that deleting a fictional profile preserves unrelated profiles and shared tags.
+
+### PIN and app switching
+
+- [ ] Change the PIN, close and reopen the app, then test manual locking and switching apps. Check the lock screen behavior after returning from contact, image, date, file and sharing dialogs.
+- [ ] In a disposable notebook, enter five incorrect PINs. Restart the app and confirm the retry delay still applies.
+
+### Restore and wipe
+
+Use a disposable notebook and synthetic backups for every check in this section.
+
+- [ ] Cancel a restore and try a wrong key, a truncated file and an unsupported backup version. Confirm the notebook stays unchanged.
+- [ ] Restore a backup from the other platform. Verify photos, timestamps, tags and the destination device's PIN.
+- [ ] Restore [Beta 1](beta-1.md) data in V1. Confirm that legacy details stay hidden. Export from V1 and restore into a disposable Beta 1 notebook to verify that the details survived.
+- [ ] Cancel a wipe and check that the notebook is intact. Confirm a wipe and restart. Verify that the notebook is empty, the PIN is cleared and the external backup still exists.

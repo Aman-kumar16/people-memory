@@ -14,13 +14,13 @@
 <text x="570" y="97" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Screens and shared controls</text>
 <rect x="796" y="32" width="312" height="90" rx="16" fill="white"/>
 <text x="952" y="68" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">Backup and restore</text>
-<text x="952" y="97" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Export or validate a snapshot</text>
+<text x="952" y="97" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Encrypt or validate a snapshot</text>
 <rect x="32" y="164" width="312" height="90" rx="16" fill="white"/>
 <text x="188" y="200" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">SecureStore</text>
 <text x="188" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">PIN verifier and retry state</text>
 <rect x="414" y="164" width="312" height="90" rx="16" fill="#e1e9ce"/>
 <text x="570" y="200" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">React context</text>
-<text x="570" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Notebook snapshot and save</text>
+<text x="570" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Snapshot, store and save function</text>
 <rect x="796" y="164" width="312" height="90" rx="16" fill="#fcecf0"/>
 <text x="952" y="200" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">PM1 file</text>
 <text x="952" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Encrypted with a fresh key</text>
@@ -37,6 +37,7 @@
 <path d="M188 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
 <path d="M570 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
 <path d="M726 77H793" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<path d="M796 105L726 181" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
 <path d="M952 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
 <path d="M570 254V293" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
 <path d="M726 341H793" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
