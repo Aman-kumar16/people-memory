@@ -2,8 +2,6 @@
 
 **An offline relationship notebook for iPhone and Android.** Save a conversation, tag what mattered and pick up where you left off the next time you meet. The notebook lives on your phone and works without an account or backend.
 
-[Try the latest stable preview](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&branchId=01a293ab-0f3a-7ed0-9eb7-eb07be4b08de) · [Open version 1.0.0](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=a179ec50-e47b-49b6-86c7-cc705b473599) · [Release source](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0) · [Passing release checks](https://github.com/Aman-kumar16/people-memory/actions/runs/50631880314)
-
 | People | Profile and history | Record a conversation |
 | :---: | :---: | :---: |
 | ![People grouped by starred status with the latest note on each row](docs/screenshots/people-starred.jpeg) | ![Profile with a searchable conversation history](docs/screenshots/profile.jpeg) | ![Conversation editor with date, time, notes and tags](docs/screenshots/record-conversation.jpeg) |
@@ -12,9 +10,13 @@
 
 ## Try it in Expo Go
 
-Open either preview link on a computer. Scan the QR code with the iPhone Camera or the Android [Expo Go](https://expo.dev/go) scanner. Use a client compatible with **Expo SDK 58**. The first download needs internet. Once loaded, you can add, edit and search records offline.
+<a href="https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&amp;branchId=01a293ab-0f3a-7ed0-9eb7-eb07be4b08de"><img src="docs/images/expo-go-stable.svg" width="200" alt="Scan to open the latest stable People Memory preview in Expo Go"></a>
 
-The stable link follows future releases. The version link opens the original V1 update. Check **Settings → On this device** for the version.
+Scan the code with the iPhone Camera or the Android [Expo Go](https://expo.dev/go) scanner. Use a client compatible with **Expo SDK 58**. The first download needs internet. Once loaded, you can add, edit and search records offline.
+
+- [Enlarge the stable QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&branchId=01a293ab-0f3a-7ed0-9eb7-eb07be4b08de) to open the latest stable release.
+- [Open the V1.0.0 QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=a179ec50-e47b-49b6-86c7-cc705b473599) to try the original release.
+- Review the [release source](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0) and [automated checks](https://github.com/Aman-kumar16/people-memory/actions/runs/50631880314).
 
 ## Find a conversation by what you remember
 
@@ -94,4 +96,13 @@ Local and hosted sessions may share records and PIN state. Back up before switch
 
 V1 passed **11 automated tests**, including rollback on a failed restore, database upgrades, encrypted backup transfer, permission changes and deletion confirmations.
 
-[Product decisions](docs/product.md) · [Development workflow](docs/development-workflow.md) · [Tests](tests/) · [Release and rollback](docs/v1.md)
+## Project guides
+
+- [Product decisions](docs/product.md)
+- [Development workflow](docs/development-workflow.md)
+- [Tests](tests/)
+- [Release and rollback](docs/v1.md)
+
+## Contact
+
+For questions about People Memory, email [Aman Kumar](mailto:kumar.aman.developer@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/aman-kumar-6a4554196/).

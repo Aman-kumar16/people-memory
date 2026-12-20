@@ -1,6 +1,8 @@
 # Development workflow
 
-[Run locally](../README.md#run-locally) · [Device tests](testing.md) · [Stable release and rollback](v1.md)
+- [Run locally](../README.md#run-locally)
+- [Device tests](testing.md)
+- [Stable release and rollback](v1.md)
 
 ## Local development
 
@@ -17,7 +19,7 @@ Start Metro with `npm start`. Scan the terminal QR in Expo Go and keep the termi
 
 ## Continuous integration
 
-[Mobile checks](../.github/workflows/check.yml) runs on pushes, including tags, and pull requests. The Ubuntu runner uses Node 26 with npm caching. To reproduce it from the repository root, run these commands in order.
+The [Mobile checks workflow](../.github/workflows/check.yml) runs on pushes, including tags, and pull requests. The Ubuntu runner uses Node 26 with npm caching. To reproduce it from the repository root, run these commands in order.
 
 ```sh
 npm ci

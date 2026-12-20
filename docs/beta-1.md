@@ -2,7 +2,8 @@
 
 Historical release notes for the test branch. See [V1.0.0](v1.md) for the stable preview and current release procedure.
 
-[Source tag](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0-beta.1) · [Expo Go QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=de1dddad-28a8-4fe0-9663-cbf9a8bb06d5)
+- [Source tag](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0-beta.1)
+- [Expo Go QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=de1dddad-28a8-4fe0-9663-cbf9a8bb06d5)
 
 This is the first numbered testing release. Settings shows the package version. The Expo app version and runtime stay at 1.0.0 to maintain compatibility with the SDK 58 preview. Project identity, memory.db, schema version 2, the device PIN record and PM1 backup format remain unchanged. A QR for an older group always opens that snapshot.
 

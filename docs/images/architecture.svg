@@ -32,7 +32,7 @@
 <text x="570" y="361" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Zod validation and Drizzle ORM</text>
 <rect x="796" y="296" width="312" height="90" rx="16" fill="#e1e9ce"/>
 <text x="952" y="332" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#384911" text-anchor="middle">SQLite</text>
-<text x="952" y="361" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">memory.db · six tables</text>
+<text x="952" y="361" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#626358" text-anchor="middle">Six tables in memory.db</text>
 <path d="M344 77H411" fill="none" stroke="#64714c" stroke-width="2.5" marker-end="url(#end)"/>
 <path d="M188 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
 <path d="M570 122V161" fill="none" stroke="#64714c" stroke-width="2.5" marker-start="url(#end)" marker-end="url(#end)"/>
