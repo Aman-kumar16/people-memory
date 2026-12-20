@@ -2,7 +2,7 @@
 
 ## Safe local testing
 
-Beta 1 was tested on a physical iPhone. Repeat the checks below for this branch. Local and hosted Expo Go sessions can share the database and PIN. A different QR or Git branch does not guarantee isolation.
+The maintainer completed physical acceptance of the V1 stabilization changes on iPhone. The checklist below is reusable for future releases. Local and hosted Expo Go sessions can share the database and PIN. A different QR or Git branch does not guarantee isolation.
 
 Keep the original installation intact. Export an encrypted backup in Beta 1, keep its key separately in a password manager and keep the PIN too. Use a separate test device or clean Android emulator with synthetic contacts and records only. If none is available, stick to the automated checks. Never clear Expo Go storage or restore over a real notebook for testing.
 
@@ -17,7 +17,8 @@ In Windows CMD on the stabilization branch run npm ci if needed, then npm start.
 - [x] Local checks, CI workflow and platform bundle validation.
 - [x] Test on-disk reopen, cross-database recovery, empty restore guard and failed import rollback.
 - [ ] From native Windows, run npm start and verify both phones can load the local QR and receive a Metro reload on trusted Wi-Fi.
-- [ ] Stabilization acceptance on iPhone and Android. Run with synthetic data.
+- [x] V1 stabilization acceptance on iPhone, reported by the maintainer.
+- [ ] Android hardware acceptance with synthetic data.
 - [x] Publish `v1.0.0-beta.1` on `expo-go-test` and verify both hosted bundles and all 49 asset hashes.
 - [ ] Scan hosted QR on iPhone and Android with Metro stopped. Verify a fresh launch.
 - [x] Confirm that GitHub Actions passed for the tagged release commit (`d8fc54d`) and main (`4399093`).

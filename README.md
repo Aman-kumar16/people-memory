@@ -2,7 +2,7 @@
 
 [Beta 1 release notes and data transfer guide](docs/beta-1.md) · [Mobile checks](https://github.com/Aman-kumar16/people-memory/actions/workflows/check.yml)
 
-**Beta 1 is live on Expo Go** for iOS and Android. Beta 1 was tested on a physical iPhone. See [safe local testing](docs/testing.md) before opening this branch.
+**[People Memory 1.0.0](docs/v1.md)** targets Expo Go on iOS and Android. See [safe local testing](docs/testing.md) before switching previews.
 
 A private, offline relationship notebook for iPhone and Android. Find people, record conversations and organize them with tags. No app login or server.
 

@@ -10,7 +10,7 @@ Connect the computer and phone to the same trusted Wi-Fi. Allow Expo Go local ne
 
 ## Hosted previews
 
-People Memory is linked to @aman_kumar_16/people-memory on EAS. The expo-go-test branch holds the SDK 58 test update for both platforms. EAS uses the appVersion policy with version 1.0.0. No production channel or native build was created.
+People Memory is linked to @aman_kumar_16/people-memory on EAS. The [V1 release procedure](v1.md) uses expo-go-stable. The expo-go-test branch holds the SDK 58 test update for both platforms. EAS uses the appVersion policy with version 1.0.0. No production channel or native build was created.
 
 Use the [Expo dashboard](https://expo.dev/accounts/aman_kumar_16/projects/people-memory/updates) to select a group and share its [Expo Go QR](https://docs.expo.dev/more/qr-codes/). The group URL targets a specific snapshot. It needs internet for the initial download and runs independently of Metro. Anyone with the link may download the code and assets. Never include secrets or personal data. Local and hosted sessions may share records and PIN state. Follow the [safe local testing steps](testing.md) before switching.
 

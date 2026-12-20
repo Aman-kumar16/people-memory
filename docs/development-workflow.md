@@ -1,5 +1,7 @@
 # People Memory development and release workflow
 
+For stable releases see [V1 release and rollback](v1.md). The following audit describes Beta 1.
+
 Audited 19 December 2026 against local Git, live GitHub refs and Actions, and Expo's update service. The working tree was clean before this document was added. This audit made no remote changes.
 
 ## Verified release
@@ -39,5 +41,5 @@ Release preparation and delivery are manual. For Beta 1 the maintainer tagged th
 ## Outstanding issues
 
 - GitHub reports both branches as unprotected. Neither a required review nor passing CI before publication is enforced. Check the exact release SHA before future uploads.
-- Hosted download checks do not prove a successful device launch. Beta 1 was tested on a physical iPhone. The stabilization branch needs its own device checks, including backup transfer and upgrade checks.
+- Hosted download checks do not prove a successful device launch. Beta 1 was tested on a physical iPhone. The maintainer also completed V1 physical acceptance on iPhone.
 - The private GitHub repository does not restrict the Expo QR. Anyone with the link may download the preview. Keep secrets and personal records out of release artifacts.
