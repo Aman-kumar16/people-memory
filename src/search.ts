@@ -17,9 +17,6 @@ export function history(b: Book, id: number, q = "", tag = 0) {
     );
   });
 }
-export function label(b: Book, id: number) {
-  return b.labels.find((t) => t.id === id)?.name ?? "";
-}
 export const sorts = ["name", "added", "interacted"] as const;
 export type SortOrder = (typeof sorts)[number];
 export const sortLabels: Record<SortOrder, string> = {
@@ -35,15 +32,9 @@ export function search(b: Book, q: string, sort: SortOrder) {
     .map((p) => {
       const latest = history(b, p.id)[0];
       const found = q ? history(b, p.id, q)[0] : latest;
-      const detail =
-        q &&
-        b.facts.find(
-          (f) => f.person === p.id && matches(q, label(b, f.label), f.value),
-        );
       const match =
         !q ||
         found ||
-        detail ||
         matches(
           q,
           p.name,
@@ -58,9 +49,7 @@ export function search(b: Book, q: string, sort: SortOrder) {
         match,
         latest,
         found,
-        preview: detail
-          ? label(b, detail.label) + " · " + detail.value
-          : (found ?? latest)?.body || p.description || p.phone || p.email,
+        preview: (found ?? latest)?.body || p.description || p.phone || p.email,
       };
     })
     .filter((x) => x.match)

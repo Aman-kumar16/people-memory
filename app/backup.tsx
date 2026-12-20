@@ -76,7 +76,7 @@ export default function Backup() {
         return;
       }
       confirm(
-        `On this device\n${summary(b)}\n\nIn this backup\n${summary(data)}\n\nRestoring replaces all records, labels and tags. Your PIN stays in place.`,
+        `On this device\n${summary(b)}\n\nIn this backup\n${summary(data)}\n\nReplace everything in this notebook and keep your PIN?`,
         () =>
           save(
             () => store.restore(data),

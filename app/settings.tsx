@@ -33,8 +33,9 @@ export default function Settings() {
       <View style={s.card}>
         <Text style={s.strong}>PIN lock · {enabled ? "On" : "Off"}</Text>
         <Text style={s.muted}>
-          Locks when the app becomes inactive. The PIN does not encrypt the
-          SQLite database. A forgotten PIN cannot be recovered.
+          Save your PIN in a password manager. If you forget it, you cannot
+          recover it. The PIN locks the app when you leave it but does not
+          encrypt your saved data.
         </Text>
         {enabled && (
           <>
@@ -86,12 +87,8 @@ export default function Settings() {
       <Text style={s.section}>Organise</Text>
       <View style={s.card}>
         <Button
-          title="Personal detail labels"
-          onPress={() => router.push("/terms?kind=labels")}
-        />
-        <Button
           title="Conversation tags"
-          onPress={() => router.push("/terms?kind=tags")}
+          onPress={() => router.push("/terms")}
         />
       </View>
       <Text style={s.section}>Data</Text>
@@ -104,7 +101,7 @@ export default function Settings() {
         mode="danger"
         onPress={() =>
           confirm(
-            "Erase all people, photos, details, notes, tags, labels and PIN? Copies you exported will remain.",
+            "Delete all profiles, photos, conversations, tags and your PIN from this device? Exported backups will stay safe",
             () =>
               save(
                 () => store.clear(),

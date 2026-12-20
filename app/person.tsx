@@ -1,10 +1,12 @@
+import { useDeletion } from "../src/deletion";
 import { useState } from "react";
 import { Text, View, Pressable } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Star, useBook } from "../src/context";
 import { s, Button, Avatar, Field, Page, Chips } from "../src/ui";
-import { history, label, noteTags } from "../src/search";
+import { history, noteTags } from "../src/search";
 export default function Profile() {
+  const remove = useDeletion();
   const { b } = useBook(),
     params = useLocalSearchParams<{ id: string; q?: string }>();
   const [q, setQ] = useState(params.q ?? ""),
@@ -44,34 +46,6 @@ export default function Profile() {
           ))}
       </View>
       <View style={s.row}>
-        <Text style={[s.strong, { flex: 1 }]}>Personal details</Text>
-        <Button
-          title="＋ Detail"
-          onPress={() =>
-            router.push({ pathname: "/fact", params: { person: p.id } })
-          }
-        />
-      </View>
-      {b.facts
-        .filter((f) => f.person === p.id)
-        .map((f) => (
-          <Pressable
-            accessibilityRole="button"
-            key={f.id}
-            style={[s.card, s.row]}
-            onPress={() =>
-              router.push({
-                pathname: "/fact",
-                params: { person: p.id, id: f.id },
-              })
-            }
-          >
-            <Text style={[s.muted, { flex: 1 }]}>{label(b, f.label)}</Text>
-            <Text style={[s.body, { flex: 1 }]}>{f.value}</Text>
-            <Text>›</Text>
-          </Pressable>
-        ))}
-      <View style={s.row}>
         <Text style={[s.strong, { flex: 1 }]}>
           Conversations · {notes.length}
         </Text>
@@ -107,6 +81,8 @@ export default function Profile() {
       {notes.map((n) => (
         <Pressable
           key={n.id}
+          accessibilityHint="Hold to delete this conversation"
+          onLongPress={() => remove("notes", n.id)}
           style={s.card}
           accessibilityRole="button"
           onPress={() =>

@@ -1,23 +1,15 @@
 import { useState } from "react";
 import { View, Text } from "react-native";
-import { useLocalSearchParams } from "expo-router";
 import { Button, Page, s, confirm } from "../src/ui";
 import { TermInput } from "../src/vocabulary";
 import { useBook } from "../src/context";
 export default function Terms() {
-  const { b, save, store } = useBook(),
-    kind = useLocalSearchParams().kind === "tags" ? "tags" : "labels";
+  const { b, save, store } = useBook();
+  const kind = "tags";
   const [edit, set] = useState(0);
   return (
     <Page>
-      <Text style={s.title}>
-        {kind === "tags" ? "Conversation tags" : "Detail labels"}
-      </Text>
-      <Text style={s.muted}>
-        {kind === "tags"
-          ? "Deleting a tag keeps all conversations."
-          : "To delete a label in use, reassign or remove its details first."}
-      </Text>
+      <Text style={s.title}>Conversation tags</Text>
       <TermInput kind={kind} done={() => set(0)} />
       {b[kind].map((t) => (
         <View key={t.id} style={s.card}>
@@ -33,12 +25,10 @@ export default function Terms() {
               <Button
                 title="Delete"
                 mode="danger"
-                disabled={
-                  kind === "labels" && b.facts.some((f) => f.label === t.id)
-                }
                 onPress={() =>
-                  confirm("Remove “" + t.name + "” everywhere?", () =>
-                    save(() => store.remove(kind, t.id)),
+                  confirm(
+                    "Delete this tag everywhere and keep all conversations?",
+                    () => save(() => store.remove(kind, t.id)),
                   )
                 }
               />

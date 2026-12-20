@@ -39,5 +39,5 @@ Release preparation and delivery are manual. For Beta 1 the maintainer tagged th
 ## Outstanding issues
 
 - GitHub reports both branches as unprotected. Neither a required review nor passing CI before publication is enforced. Check the exact release SHA before future uploads.
-- Hosted download checks do not prove a successful device launch. Physical iPhone and Android acceptance, including backup transfer and upgrade checks, remains open.
+- Hosted download checks do not prove a successful device launch. Beta 1 was tested on a physical iPhone. The stabilization branch needs its own device checks, including backup transfer and upgrade checks.
 - The private GitHub repository does not restrict the Expo QR. Anyone with the link may download the preview. Keep secrets and personal records out of release artifacts.

@@ -8,6 +8,10 @@ Use generated SQL with a bundled journal, applied once in order inside a transac
 
 Routes in app/ read a shared snapshot from src/context.tsx. src/store.ts validates input with Zod and owns writes. SQLite user_version counts journal entries. bundle.mjs packages Drizzle Kit SQL as JSON so Metro needs no SQL loader. Version 1 creates six tables and seeds editable labels once. Version 2 indexes global note order. Unknown newer versions fail closed. IDs, relationships and images round-trip. At this scale synchronous reads simplify consistency. Large histories can stall rendering. Move to paginated queries and streaming exports before scaling up.
 
+The app checks contact permission only when import starts. Limited access uses the system picker. Expo groups restricted and denied iOS access together. When another request is unavailable, the user can open Settings or continue manually.
+
+The stabilization UI omits legacy facts and labels from navigation, search and restore counts. They remain in SQLite and PM1 backups. Deleting their owner still cascades to facts. A confirmed restore replaces the entire notebook, including hidden data.
+
 Import is one selected contact at a time, copying the full name and first phone and email into an editable draft. A matching name, phone or email triggers a warning. Pictures are chosen separately. Birthdays are free text to allow unknown years. Dates on notes are epoch milliseconds displayed locally. Global search returns matching people and passes a matching note query to history. A–Z groups stars first. Added and Interacted sort the entire filtered list.
 
 ## Threat model

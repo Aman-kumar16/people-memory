@@ -1,7 +1,8 @@
+import { useDeletion } from "../src/deletion";
 import { useState } from "react";
 import { View, Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Contact, requestPermissionsAsync } from "expo-contacts";
+import { pickContact } from "../src/contacts";
 import { launchImageLibraryAsync } from "expo-image-picker";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { File, Paths } from "expo-file-system";
@@ -12,6 +13,7 @@ import { s, Button, Field, Page, Avatar, confirm } from "../src/ui";
 const avatarPixels = 320;
 const jpegQuality = 0.8;
 export default function Edit() {
+  const remove = useDeletion();
   const { b, store, save } = useBook();
   const id = Number(useLocalSearchParams().id) || undefined;
   const person = b.people.find((p) => p.id === id);
@@ -22,26 +24,8 @@ export default function Edit() {
     return { name, phone, email, birthday, category, description, photo, star };
   });
   async function pick() {
-    try {
-      if (!(await requestPermissionsAsync()).granted) {
-        Alert.alert(
-          "Contacts access denied",
-          "Allow access in system settings or enter details manually.",
-        );
-        return;
-      }
-      const c = await Contact.presentPicker();
-      if (!c) return;
-      const name = await c.getFullName(),
-        phone = (await c.getPhones())[0]?.number ?? "",
-        email = (await c.getEmails())[0]?.address ?? "";
-      set((f) => ({ ...f, name, phone, email }));
-    } catch {
-      Alert.alert(
-        "Contact unavailable",
-        "Check permission for the chosen contact or enter details manually.",
-      );
-    }
+    const contact = await pickContact();
+    if (contact) set((f) => ({ ...f, ...contact }));
   }
   async function photo() {
     const cache: string[] = [];
@@ -107,7 +91,16 @@ export default function Edit() {
         <Avatar p={form} size={64} />
         <Button title="Choose photo" onPress={photo} />
         {!!form.photo && (
-          <Button title="Remove" onPress={() => set({ ...form, photo: "" })} />
+          <Button
+            title="Remove"
+            onPress={() =>
+              confirm(
+                "Remove the photo from this profile?",
+                () => set({ ...form, photo: "" }),
+                "Remove",
+              )
+            }
+          />
         )}
       </View>
       {(
@@ -155,16 +148,7 @@ export default function Edit() {
         <Button
           mode="danger"
           title="Delete person"
-          onPress={() =>
-            confirm(
-              "Delete this person, their conversations and personal details?",
-              () =>
-                save(
-                  () => store.remove("people", id),
-                  () => router.dismissAll(),
-                ),
-            )
-          }
+          onPress={() => remove("people", id, () => router.dismissAll())}
         />
       )}
     </Page>

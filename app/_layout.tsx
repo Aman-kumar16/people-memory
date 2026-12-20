@@ -23,7 +23,6 @@ export default function Layout() {
             edit: "Person",
             conversation: "Conversation",
             record: "Record conversation",
-            fact: "Personal detail",
             settings: "Settings",
             terms: "Manage",
             backup: "Encrypted backup",

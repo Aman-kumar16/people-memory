@@ -1,10 +1,12 @@
+import { useDeletion } from "../src/deletion";
 import { Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useBook } from "../src/context";
-import { s, Button, Avatar, Page, confirm } from "../src/ui";
+import { s, Button, Avatar, Page } from "../src/ui";
 import { noteTags } from "../src/search";
 export default function Conversation() {
-  const { b, store, save } = useBook(),
+  const remove = useDeletion();
+  const { b } = useBook(),
     id = Number(useLocalSearchParams().id);
   const n = b.notes.find((x) => x.id === id),
     p = b.people.find((x) => x.id === n?.person);
@@ -39,14 +41,7 @@ export default function Conversation() {
       <Button
         mode="danger"
         title="Delete conversation"
-        onPress={() =>
-          confirm("Permanently remove this conversation?", () =>
-            save(
-              () => store.remove("notes", id),
-              () => router.back(),
-            ),
-          )
-        }
+        onPress={() => remove("notes", id, () => router.back())}
       />
     </Page>
   );

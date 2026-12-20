@@ -61,8 +61,11 @@ test("chronology, search, shared vocabulary, updates, rollback, cascades", () =>
   s.fact({ person, label, value: "Black" });
   const b = s.read();
   assert.equal(b.notes[0].body, "Pasta");
-  for (const q of ["zoe", "art", "rome", "pasta", "colour", "BLACK"])
+  for (const q of ["zoe", "art", "rome", "pasta"])
     assert.equal(search(b, q, "name")[0].p.id, person);
+  for (const q of ["colour", "BLACK"])
+    assert.equal(search(b, q, "name").length, 0);
+  assert.doesNotMatch(summary(b), /detail|label/);
   assert.equal(history(b, person, "", tag).length, 1);
   assert.equal(search(b, "", "name")[0].p.name, "Amy");
   assert.equal(search(b, "", "added")[0].p.name, "Amy");
@@ -183,4 +186,30 @@ test("invalid relationships, empty replacement and SQLite errors leave records i
   assert.deepEqual(s.read(), b);
   s.clear();
   assert.equal(s.read().people.length, 0);
+});
+test("profile edits retain hidden data and deletion only cascades to owned records", () => {
+  const { store: s, reload } = setup();
+  const person = s.person({ ...blank, name: "Test" });
+  const other = s.person({ ...blank, name: "Other" });
+  const label = s.term("labels", "Legacy");
+  const tag = s.term("tags", "Shared");
+  for (const id of [person, other]) {
+    s.fact({ person: id, label, value: "Hidden" });
+    s.note({ person: id, title: "", body: "Sample", at: id }, [tag]);
+  }
+  s.person({ ...blank, name: "Edited" }, person);
+  assert.equal(reload().read().facts.length, 2);
+  s.remove("people", person);
+  const b = reload().read();
+  assert.deepEqual(
+    b.facts.map((f) => f.person),
+    [other],
+  );
+  assert.deepEqual(
+    b.notes.map((n) => n.person),
+    [other],
+  );
+  assert.equal(b.links.length, 1);
+  assert.ok(b.tags.some((t) => t.id === tag));
+  assert.ok(b.labels.some((t) => t.id === label));
 });

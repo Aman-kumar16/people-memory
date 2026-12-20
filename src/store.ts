@@ -70,9 +70,7 @@ export function summary(data: Book) {
   return [
     count(data.people.length, "person", "people"),
     count(data.notes.length, "conversation"),
-    count(data.facts.length, "detail"),
     count(data.people.filter((p) => p.photo).length, "photo"),
-    count(data.labels.length, "label"),
     count(data.tags.length, "tag"),
   ].join(" · ");
 }

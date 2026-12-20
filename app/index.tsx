@@ -1,3 +1,4 @@
+import { useDeletion } from "../src/deletion";
 import { useState } from "react";
 import { Text, View, Pressable, FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -6,6 +7,7 @@ import { Star, useBook } from "../src/context";
 import { s, Button, Avatar, Field, paper, green } from "../src/ui";
 import { search, sortLabels, nextSort, SortOrder } from "../src/search";
 export default function Home() {
+  const remove = useDeletion();
   const { b } = useBook();
   const [q, setQ] = useState(""),
     [sort, setSort] = useState<SortOrder>("name"),
@@ -58,7 +60,7 @@ export default function Home() {
               </Pressable>
             </View>
             <Field
-              placeholder="Search people, tags, facts or notes…"
+              placeholder="Search people, tags or notes…"
               value={q}
               onChangeText={setQ}
             />
@@ -101,6 +103,8 @@ export default function Home() {
             <View style={[s.card, s.row, { padding: 13 }]}>
               <Pressable
                 accessibilityRole="button"
+                accessibilityHint="Hold to delete this person"
+                onLongPress={() => remove("people", p.id)}
                 style={[s.row, { flex: 1 }]}
                 onPress={() =>
                   router.push({
