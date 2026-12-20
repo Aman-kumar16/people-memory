@@ -24,12 +24,11 @@ That's why I built People Memory. A few words after a conversation and a quick g
 
 ## Try it in Expo Go
 
-<a href="https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&amp;branchId=01a293ab-0f3a-7ed0-9eb7-eb07be4b08de"><img src="docs/images/expo-go-stable.svg" width="200" alt="Scan to open the latest stable People Memory preview in Expo Go"></a>
+<a href="https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&amp;groupId=a179ec50-e47b-49b6-86c7-cc705b473599"><img src="docs/images/expo-go-v1.svg" width="240" alt="Scan to open People Memory 1.0.0 in Expo Go"></a>
 
 Scan the code with the iPhone Camera or the Android [Expo Go](https://expo.dev/go) scanner. Use a client compatible with **Expo SDK 58**. The first download needs internet. Once loaded, you can add, edit and search records offline.
 
-- [Enlarge the stable QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&branchId=01a293ab-0f3a-7ed0-9eb7-eb07be4b08de) to open the latest stable release.
-- [Open the V1.0.0 QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=a179ec50-e47b-49b6-86c7-cc705b473599) to try the original release.
+- [Enlarge the V1.0.0 QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=a179ec50-e47b-49b6-86c7-cc705b473599).
 - Review the [release source](https://github.com/Aman-kumar16/people-memory/tree/v1.0.0) and [automated checks](https://github.com/Aman-kumar16/people-memory/actions/runs/50631880314).
 
 ## Find a conversation by what you remember
