@@ -1,6 +1,20 @@
 # People Memory
 
-**An offline relationship notebook for iPhone and Android.** Save a conversation, tag what mattered and pick up where you left off the next time you meet. The notebook lives on your phone and works without an account or backend.
+**People Memory is an offline notebook for iPhone and Android that helps you pick up where you left off with someone.**
+
+## Why I built it
+
+I know how it feels when someone asks about something I mentioned once, weeks ago. It tells me they were listening and that what mattered to me stayed with them. I wanted to be better at doing that for the people in my life.
+
+Imagine a friend tells you he's thinking about changing jobs. As you talk, he mentions that his daughter has started saving her bedtime stories for the weekend because he gets home too late to read to her. What he wants most from the new job is to be home in time to put her to bed.
+
+Two months later, you're meeting for lunch. You remember the job search. It's the detail about the bedtime stories that might have slipped your mind. While you wait for him, you open his profile in People Memory and glance at the note you wrote after your last conversation.
+
+When he tells you he took the job, you know what to ask next.
+
+> Have you two been getting to read together on weeknights?
+
+That's why I built People Memory. A few words after a conversation and a quick glance before the next one can help me remember what a change in someone's life actually meant to them. Over time, I think those small moments of being remembered are part of what keeps people close.
 
 | People | Profile and history | Record a conversation |
 | :---: | :---: | :---: |
@@ -54,7 +68,7 @@ erDiagram
 | Table | Keys | Purpose |
 | --- | --- | --- |
 | `people` | `id` | Profile, contact fields, compressed photo, star and creation time |
-| `notes` | `id`, `person → people.id` | Conversation title, body and timestamp |
+| `notes` | `id`, `person` references `people.id` | Conversation title, body and timestamp |
 | `tags` | `id` | Reusable names with a unique index on lowercase names |
 | `links` | `(note, tag)` | Composite primary key linking a conversation to a tag once |
 | `facts` | `id`, `person`, `label` | Preserved personal details from earlier notebooks |
@@ -66,7 +80,7 @@ Deleting a person cascades to their notes, note links and facts. Shared tags sur
 
 The optional six-digit PIN locks the interface. It does not encrypt SQLite. Save the PIN in a password manager because it cannot be recovered.
 
-In **Settings → Encrypted backup and restore**, export a PM1 file and store its recovery key separately. Each export uses a fresh key and XChaCha20-Poly1305 encryption. A confirmed restore replaces the entire notebook in one transaction and keeps the device PIN.
+In **Settings**, select **Encrypted backup and restore** to export a PM1 file and store its recovery key separately. Each export uses a fresh key and XChaCha20-Poly1305 encryption. A confirmed restore replaces the entire notebook in one transaction and keeps the device PIN.
 
 ## Run locally
 
