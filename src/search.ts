@@ -35,21 +35,13 @@ export function search(b: Book, q: string, sort: SortOrder) {
       const match =
         !q ||
         found ||
-        matches(
-          q,
-          p.name,
-          p.description,
-          p.category,
-          p.email,
-          p.phone,
-          p.birthday,
-        );
+        matches(q, p.name, p.description, p.phone);
       return {
         p,
         match,
         latest,
         found,
-        preview: (found ?? latest)?.body || p.description || p.phone || p.email,
+        preview: (found ?? latest)?.body || p.description || p.phone,
       };
     })
     .filter((x) => x.match)
@@ -64,7 +56,7 @@ export function search(b: Book, q: string, sort: SortOrder) {
 }
 export function duplicate(
   list: Person[],
-  p: { name: string; phone: string; email: string },
+  p: Pick<Person, "name" | "phone">,
   id?: number,
 ) {
   const digits = (s: string) => s.replace(/\D/g, "");
@@ -72,8 +64,6 @@ export function duplicate(
     (x) =>
       x.id !== id &&
       (x.name.toLowerCase() === p.name.trim().toLowerCase() ||
-        (!!p.email.trim() &&
-          x.email.toLowerCase() === p.email.trim().toLowerCase()) ||
         (!!digits(p.phone) && digits(p.phone) === digits(x.phone))),
   );
 }

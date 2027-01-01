@@ -54,6 +54,11 @@ export default function Record() {
       <Field
         multiline
         label="Notes *"
+        hint={
+          Platform.OS !== "web"
+            ? "Tap the notes box, then tap the microphone on your keyboard to dictate."
+            : undefined
+        }
         value={body}
         onChangeText={setBody}
         placeholder="What would you like to remember?"

@@ -29,15 +29,7 @@ export default function Profile() {
           <Star p={p} />
         </View>
         <Text style={[s.title, { textAlign: "center" }]}>{p.name}</Text>
-        {!!p.category && (
-          <Text style={[s.chip, { alignSelf: "center" }]}>{p.category}</Text>
-        )}
-        {[
-          p.description,
-          p.phone,
-          p.email,
-          p.birthday && "Birthday · " + p.birthday,
-        ]
+        {[p.description, p.phone]
           .filter(Boolean)
           .map((text, i) => (
             <Text selectable key={i} style={[s.body, { textAlign: "center" }]}>

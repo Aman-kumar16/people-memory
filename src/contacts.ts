@@ -48,7 +48,6 @@ export async function pickContact() {
     return {
       name: await contact.getFullName(),
       phone: (await contact.getPhones())[0]?.number ?? "",
-      email: (await contact.getEmails())[0]?.address ?? "",
     };
   } catch {
     if (limited) {
