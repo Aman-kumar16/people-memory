@@ -4,7 +4,7 @@
 
 I built it with React Native, TypeScript and Expo. Profiles, photos and conversations live in SQLite on the device. You can search your notes without an account or a network connection.
 
-[Try the V1 demo](#try-it-in-expo-go) or explore the [architecture](#architecture) and [database design](#sqlite-data-model).
+[Try the Expo Go demo](#try-it-in-expo-go) or explore the [architecture](#architecture) and [database design](#sqlite-data-model).
 
 ## Why I built it
 
@@ -30,14 +30,16 @@ That's what I want to remember about the people I care about. A few words after 
 
 I personally tested People Memory on my iPhone using Expo Go.
 
-<a href="https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&amp;groupId=a179ec50-e47b-49b6-86c7-cc705b473599"><img src="docs/images/expo-go-v1.svg" width="240" alt="Scan to open People Memory 1.0.0 in Expo Go"></a>
+<a href="https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&amp;groupId=64d1429d-266b-464e-97b2-b626f46bb6ad"><img src="docs/images/expo-go-v1.0.1.svg" width="240" alt="Scan to open People Memory 1.0.1 in Expo Go"></a>
 
 Open this page on a computer and scan the QR code with the iPhone Camera. Open the link in [Expo Go](https://expo.dev/go) with support for **Expo SDK 58**. The first download needs internet. Once loaded, you can add, edit and search records offline.
+
+If you are upgrading an existing notebook, see the [1.0.1 release notes](docs/v1.0.1.md).
 
 ## Find a conversation by what you remember
 
 1. **Add a person.** Enter a name or import one selected contact. Review potential duplicates before saving, add a photo and star frequent contacts.
-2. **Record a conversation.** Open the profile, tap **Record** and enter notes. Set the date and time, add an optional title and reuse tags across people.
+2. **Record a conversation.** Open the profile, tap **Record** and enter notes. Use the keyboard microphone to dictate into the Notes box. Set the date and time, add an optional title and reuse tags across people.
 3. **Find it again.** Search for a topic like `startup` to find the conversation even if you forget the person's name. Open the match to see the filtered history. Sort people by name, date added or last interaction.
 
 A long press on a person or conversation opens a confirmation before deletion. Removing a tag keeps the conversations.
@@ -98,11 +100,11 @@ npm ci
 npm start
 ```
 
-Keep Metro running and scan the terminal QR code on the same trusted Wi-Fi network. For the exact published source, run `git switch --detach v1.0.0` before `npm ci`.
+Keep Metro running and scan the terminal QR code on the same trusted Wi-Fi network. For the exact published source, run `git switch --detach v1.0.1` before `npm ci`.
 
 ## Testing and delivery
 
-All 11 tests passed for [V1.0.0](docs/v1.md#v1-verification). The [database tests](tests/core.test.ts) cover upgrades with existing records, encrypted backup transfers and rollback after a failed restore. The [interface tests](tests/ui.test.ts) cover contact permissions, form validation and deletion confirmations.
+All 11 tests passed for [1.0.1](docs/v1.0.1.md). The [database tests](tests/core.test.ts) cover upgrades with existing records, encrypted backup transfers and rollback after a failed restore. The [interface tests](tests/ui.test.ts) cover contact permissions, form validation and deletion confirmations.
 
 | Command | What it does |
 | --- | --- |
@@ -119,7 +121,7 @@ All 11 tests passed for [V1.0.0](docs/v1.md#v1-verification). The [database test
 - [Expo Go setup and troubleshooting](docs/distribution.md)
 - [Development workflow](docs/development-workflow.md)
 - [Developer testing guide](docs/testing.md)
-- [V1 release notes, test results and rollback](docs/v1.md)
+- [1.0.1 release notes](docs/v1.0.1.md) and [1.0.0 release and rollback](docs/v1.md)
 
 ## Contact
 

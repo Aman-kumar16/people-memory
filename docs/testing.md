@@ -27,6 +27,11 @@ On an Android phone, Expo Go reported `Remote update request not successful` bef
 
 For a retest, record the Expo Go version, Android version and whether the hosted preview opens with Metro stopped. Keep device logs and personal screenshots out of Git.
 
+## 1.0.1 device checks
+
+- [ ] With Metro stopped, scan the [1.0.1 hosted QR](v1.0.1.md) on iPhone. Check the version in Settings, confirm the existing notebook and PIN still work, and dictate and save a fictional note.
+- [ ] Repeat the hosted check on Android with a fictional notebook. Record any Expo Go loading errors here.
+
 ## Device checklist
 
 Record the platform, Expo Go version, app version and results for each device. Run `npm start` for the local version. Use the [hosted preview](distribution.md#hosted-preview) for release checks.

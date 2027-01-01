@@ -2,17 +2,18 @@
 
 ## Hosted preview
 
-- [V1.0.0 QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=a179ec50-e47b-49b6-86c7-cc705b473599)
+- [1.0.1 QR](https://qr.expo.dev/eas-update?projectId=c8086c00-c55b-44c7-8993-76f120e111de&groupId=64d1429d-266b-464e-97b2-b626f46bb6ad)
 - [Expo updates](https://expo.dev/accounts/aman_kumar_16/projects/people-memory/updates)
 
 Use an [Expo Go](https://expo.dev/go) client compatible with SDK 58. The first download needs internet. Hosted previews run independently of the developer's computer. Anyone with the QR link can download the application code and assets. Notebook records stay on the device unless the user exports a copy.
 
 | Destination | Selection |
 | --- | --- |
-| V1 group | The published [V1 bundles](v1.md) for iOS and Android |
+| Stable | [1.0.1](v1.0.1.md) for iOS and Android |
+| Previous stable | [1.0.0](v1.md) for iOS and Android |
 | [Beta 1](beta-1.md) | Historical group on `expo-go-test` |
 
-See [device results](testing.md#v1-device-results) for the tested preview. Follow the [safe testing guide](testing.md#safe-local-testing) before switching between hosted and local sessions.
+Scan the QR for the version you want. Each QR opens a specific EAS update group. If Expo Go opens an older entry from Recents, scan the new QR and check the version in Settings. Follow the [safe testing guide](testing.md#safe-local-testing) before switching versions.
 
 ## Local development
 
@@ -30,4 +31,10 @@ Run `npx expo config --type public` to inspect the client configuration. Keep cr
 
 Before publishing a fork, check that the project ID, owner, update URL and preview links all point to the fork's Expo project.
 
-The [CI workflow](../.github/workflows/check.yml) validates exports. A maintainer publishes approved bundles using [EAS Update](v1.md). See the [Expo QR reference](https://docs.expo.dev/more/qr-codes/) for update group links.
+1. Test the feature branch with Metro and Expo Go, then merge the approved pull request to `main`.
+2. Set the package, lockfile and Expo app versions to the release version. With the `appVersion` policy, the Expo app version also sets the EAS runtime version.
+3. Run the [release checks](development-workflow.md#continuous-integration) and export both native bundles. Commit the version bump, create an annotated version tag and push both `main` and the tag. Confirm that GitHub Actions passed for the exact tagged commit.
+4. Publish the verified `dist` directory from the tagged checkout to the EAS branch `expo-go-stable`. The [1.0.1 release notes](v1.0.1.md#publish-command) show the exact command. Each successful publish creates an update group.
+5. Generate a [QR for the new group](https://docs.expo.dev/more/qr-codes/#update-by-group-id). Verify both platform manifests and bundle hashes. Record the phone check separately in [testing.md](testing.md), including whether the QR opens with Metro stopped. Keep previous release links pinned to their original groups.
+
+The Git tag identifies the source. The EAS branch is the publishing destination, and the QR identifies the hosted update group users open in Expo Go.

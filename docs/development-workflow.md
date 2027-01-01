@@ -2,7 +2,7 @@
 
 - [Run locally](../README.md#run-locally)
 - [Developer testing guide](testing.md)
-- [Stable release and rollback](v1.md)
+- [Current stable release](v1.0.1.md)
 
 ## Local development
 
@@ -34,4 +34,4 @@ The migration check catches a mismatch between the SQL journal and the JSON ship
 
 ## Delivery
 
-Git branches track source. EAS branches distribute previews. CI exports both bundles for validation and never publishes to Expo. After approval, match the tag, CI commit and exported source before following the [release procedure](v1.md).
+CI exports both bundles for validation. A maintainer publishes the verified tag from `main` to the EAS branch `expo-go-stable`. Follow the [release procedure](distribution.md#publishing-a-preview).
