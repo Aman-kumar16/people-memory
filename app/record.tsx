@@ -54,15 +54,15 @@ export default function Record() {
       <Field
         multiline
         label="Notes *"
+        hint={
+          Platform.OS !== "web"
+            ? "Tap the notes box, then tap the microphone on your keyboard to dictate."
+            : undefined
+        }
         value={body}
         onChangeText={setBody}
         placeholder="What would you like to remember?"
       />
-      {Platform.OS !== "web" && (
-        <Text style={s.muted}>
-          To dictate a note, tap the microphone on your keyboard.
-        </Text>
-      )}
       <Text style={s.section}>Tags</Text>
       <Chips items={b.tags} selected={tags} toggle={toggle} />
       <TermInput kind="tags" done={toggle} />

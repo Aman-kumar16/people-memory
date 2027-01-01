@@ -123,11 +123,13 @@ export function Button({
 }
 export function Field({
   label,
+  hint,
   ...props
-}: TextInputProps & { label?: string }) {
+}: TextInputProps & { label?: string; hint?: string }) {
   return (
     <View style={{ gap: 6 }}>
       {label && <Text style={s.muted}>{label}</Text>}
+      {hint && <Text style={s.body}>{hint}</Text>}
       <TextInput
         accessibilityLabel={label || props.placeholder}
         placeholderTextColor="#707265"
