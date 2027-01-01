@@ -58,6 +58,11 @@ export default function Record() {
         onChangeText={setBody}
         placeholder="What would you like to remember?"
       />
+      {Platform.OS !== "web" && (
+        <Text style={s.muted}>
+          To dictate a note, tap the microphone on your keyboard.
+        </Text>
+      )}
       <Text style={s.section}>Tags</Text>
       <Chips items={b.tags} selected={tags} toggle={toggle} />
       <TermInput kind="tags" done={toggle} />
