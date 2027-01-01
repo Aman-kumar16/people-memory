@@ -115,10 +115,7 @@ export default function Home() {
               >
                 <Avatar p={p} />
                 <View style={{ flex: 1, gap: 5 }}>
-                  <View style={s.wrap}>
-                    <Text style={s.strong}>{p.name}</Text>
-                    {!!p.category && <Text style={s.chip}>{p.category}</Text>}
-                  </View>
+                  <Text style={s.strong}>{p.name}</Text>
                   {!!preview && (
                     <Text numberOfLines={1} style={s.muted}>
                       {preview}

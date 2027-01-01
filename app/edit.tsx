@@ -78,7 +78,7 @@ export default function Edit() {
     }
     if (duplicate(b.people, form, id))
       confirm(
-        "A name, phone or email matches another person.",
+        "A name or phone number matches another person.",
         apply,
         "Save anyway",
       );
@@ -103,36 +103,17 @@ export default function Edit() {
           />
         )}
       </View>
-      {(
-        [
-          "name",
-          "category",
-          "phone",
-          "email",
-          "birthday",
-          "description",
-        ] as const
-      ).map((k) => (
+      {(["name", "phone", "description"] as const).map((k) => (
         <Field
           key={k}
           label={
             {
               name: "Name *",
-              category: "Relationship",
               phone: "Phone",
-              email: "Email",
-              birthday: "Birthday",
               description: "Description",
             }[k]
           }
-          keyboardType={
-            k === "email"
-              ? "email-address"
-              : k === "phone"
-                ? "phone-pad"
-                : "default"
-          }
-          autoCapitalize={k === "email" ? "none" : "sentences"}
+          keyboardType={k === "phone" ? "phone-pad" : "default"}
           multiline={k === "description"}
           value={form[k]}
           onChangeText={(v) => set({ ...form, [k]: v })}
