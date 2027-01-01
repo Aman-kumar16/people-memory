@@ -40,8 +40,9 @@ Record the platform, Expo Go version, app version and results for each device. R
 ### People and conversations
 
 - [ ] Confirm that the contacts permission prompt appears only after tapping import. Test denial, limited access, full access, cancellation and Open Settings.
-- [ ] Add a person manually, check duplicate warnings, select a photo and star the profile. Restart the app and confirm the changes are still there.
+- [ ] Add a person with a name, phone number and description. Import a fictional contact and check that its name and phone number fill the form. Check duplicate warnings, select a photo and star the profile. Restart the app and confirm the changes are still there.
 - [ ] Add conversations out of order. Check timestamps, previews, search results, sorting and tag filters. Rename and remove tags and confirm the notes remain intact.
+- [ ] In Expo Go on iPhone and Android, dictate a fictional note using the keyboard microphone. Edit the resulting text, save the note, and reopen it to check the saved text.
 - [ ] Cancel photo removal, then confirm it. Test delete buttons and long presses. Verify that deleting a fictional profile preserves unrelated profiles and shared tags.
 
 ### PIN and app switching
